@@ -1,0 +1,77 @@
+- generic [ref=e3]:
+  - complementary [ref=e4]:
+    - generic [ref=e5]:
+      - generic [ref=e6]:
+        - img [ref=e7]
+        - text: AI智能排班系统
+      - menu [ref=e10]:
+        - generic [ref=e11]:
+          - menuitem "仪表盘" [ref=e12] [cursor=pointer]
+          - menuitem "我的工作台" [ref=e13] [cursor=pointer]
+          - menuitem "排班管理" [ref=e14] [cursor=pointer]
+          - menuitem "员工管理" [ref=e15] [cursor=pointer]
+          - menuitem "部门管理" [ref=e16] [cursor=pointer]
+          - menuitem "班次管理" [ref=e17] [cursor=pointer]
+          - menuitem "AI助手" [ref=e18] [cursor=pointer]
+          - menuitem "请假管理" [ref=e19] [cursor=pointer]
+          - menuitem "假期余额" [ref=e20] [cursor=pointer]
+          - menuitem "换班管理" [ref=e21] [cursor=pointer]
+          - menuitem "排班模板" [ref=e22] [cursor=pointer]
+          - menuitem "报表中心" [ref=e23] [cursor=pointer]
+          - menuitem "工作量数据" [ref=e24] [cursor=pointer]
+          - menuitem "操作日志" [ref=e25] [cursor=pointer]
+          - menuitem "消息通知" [ref=e26] [cursor=pointer]
+          - menuitem "系统设置" [ref=e27] [cursor=pointer]
+          - menuitem "API接口指引" [ref=e28] [cursor=pointer]
+  - generic [ref=e29]:
+    - generic [ref=e30]:
+      - button [ref=e31] [cursor=pointer]:
+        - img [ref=e32]
+      - generic [ref=e34]:
+        - button [ref=e36] [cursor=pointer]:
+          - img [ref=e37]
+        - generic [ref=e39]:
+          - generic [ref=e41]: 系
+          - generic [ref=e42]:
+            - generic [ref=e43]: 系统管理员
+            - generic [ref=e44]: 管理员
+    - main [ref=e45]:
+      - generic [ref=e47]:
+        - generic [ref=e48]:
+          - heading "换班管理" [level=2] [ref=e49]
+          - button "发起换班" [ref=e50] [cursor=pointer]:
+            - img [ref=e51]
+            - text: 发起换班
+        - generic [ref=e54]:
+          - generic [ref=e59]:
+            - tab "全部" [selected] [ref=e60] [cursor=pointer]:
+              - generic [ref=e61]: 全部
+            - tab "待处理" [ref=e62] [cursor=pointer]:
+              - generic [ref=e63]: 待处理
+            - tab "已通过" [ref=e64] [cursor=pointer]:
+              - generic [ref=e65]: 已通过
+            - tab "已拒绝" [ref=e66] [cursor=pointer]:
+              - generic [ref=e67]: 已拒绝
+          - table [ref=e74]:
+            - rowgroup [ref=e84]:
+              - row "申请人 换班对象 日期 班次 原因 对方确认 状态 操作" [ref=e85]:
+                - columnheader "申请人" [ref=e86]:
+                  - generic [ref=e87]: 申请人
+                - columnheader "换班对象" [ref=e88]:
+                  - generic [ref=e89]: 换班对象
+                - columnheader "日期" [ref=e90]:
+                  - generic [ref=e91]: 日期
+                - columnheader "班次" [ref=e92]:
+                  - generic [ref=e93]: 班次
+                - columnheader "原因" [ref=e94]:
+                  - generic [ref=e95]: 原因
+                - columnheader "对方确认" [ref=e96]:
+                  - generic [ref=e97]: 对方确认
+                - columnheader "状态" [ref=e98]:
+                  - generic [ref=e99]: 状态
+                - columnheader "操作" [ref=e100]:
+                  - generic [ref=e101]: 操作
+            - rowgroup [ref=e102]:
+              - row "暂无换班申请" [ref=e103]:
+                - cell "暂无换班申请" [ref=e104]:
+                  - generic [ref=e105]: 暂无换班申请

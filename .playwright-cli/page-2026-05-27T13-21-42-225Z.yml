@@ -1,0 +1,50 @@
+- generic [ref=e1]:
+  - generic [ref=e3]:
+    - generic [ref=e5]:
+      - generic [ref=e7]:
+        - img [ref=e8]
+        - generic [ref=e10]: 21:21:42
+        - generic [ref=e11]: 5月27日 周三
+      - generic [ref=e12]:
+        - img "系统Logo" [ref=e14]
+        - heading "AI智能排班系统" [level=1] [ref=e15]
+        - paragraph [ref=e16]: 智能排班 · 高效管理 · AI驱动
+      - generic [ref=e17]:
+        - generic [ref=e18]:
+          - img [ref=e20]
+          - generic [ref=e22]:
+            - generic [ref=e23]: AI智能排班
+            - generic [ref=e24]: 自动生成最优排班方案，减少人工干预
+        - generic [ref=e25]:
+          - img [ref=e27]
+          - generic [ref=e29]:
+            - generic [ref=e30]: 灵活排班管理
+            - generic [ref=e31]: 支持多班次、多规则自由配置
+        - generic [ref=e32]:
+          - img [ref=e34]
+          - generic [ref=e36]:
+            - generic [ref=e37]: 数据可视化
+            - generic [ref=e38]: 实时统计与可视化报表一目了然
+    - generic [ref=e40]:
+      - generic [ref=e41]:
+        - heading "欢迎回来" [level=2] [ref=e42]
+        - paragraph [ref=e43]: 请登录你的账号以继续
+      - generic [ref=e44]:
+        - generic [ref=e45]:
+          - generic [ref=e46]: 用户名
+          - generic [ref=e49]:
+            - img [ref=e51]
+            - textbox "请输入用户名" [ref=e54]: \admin\
+        - generic [ref=e55]:
+          - generic [ref=e56]: 密码
+          - generic [ref=e59]:
+            - img [ref=e61]
+            - textbox "请输入密码" [ref=e64]: \admin123\
+        - generic [ref=e66] [cursor=pointer]:
+          - checkbox "记住我"
+          - text: 记住我
+        - button "登 录" [active] [ref=e69] [cursor=pointer]
+      - generic [ref=e70]: "默认管理员账号: admin / admin123"
+  - alert [ref=e71]:
+    - img [ref=e73]
+    - text: 用户名或密码错误

@@ -1,0 +1,889 @@
+/* ================================================================
+   仪表盘大屏展示 — SnowAdmin 风格 (v3.0)
+   此文件仅由 DashboardFullscreenPage.tsx 导入，不影响主系统
+
+   SnowAdmin 设计语言:
+     - 干净、专业、克制
+     - 微妙阴影 + 圆角卡片
+     - 柔和的配色体系
+     - 响应式网格布局
+     - 白天/黑夜双主题
+
+   配色体系:
+     Light: #F7F8FA 背景 | #FFF 面板 | #E5E8EC 边框 | #1A1D2E 文字 | #4F6EF7 强调
+     Dark:  #0F1119 背景 | #1A1D2E 面板 | #2A2D3E 边框 | #E4E6F0 文字 | #6C8CFF 强调
+   ================================================================ */
+
+/* ===== CSS Variables: 主题系统 ===== */
+.dashboard-fullscreen-page {
+  --dfs-bg: #F7F8FA;
+  --dfs-bg-gradient: linear-gradient(135deg, #F0F2F8 0%, #F7F8FA 50%, #EFF1F5 100%);
+  --dfs-panel-bg: #FFFFFF;
+  --dfs-panel-border: #E5E8EC;
+  --dfs-panel-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.03);
+  --dfs-panel-hover-shadow: 0 4px 12px rgba(0,0,0,0.06);
+  --dfs-text-primary: #1A1D2E;
+  --dfs-text-secondary: #6B7280;
+  --dfs-text-tertiary: #9CA3AF;
+  --dfs-accent: #4F6EF7;
+  --dfs-accent-light: rgba(79,110,247,0.08);
+  --dfs-accent-hover: #3B54D4;
+  --dfs-success: #22C55E;
+  --dfs-warning: #F59E0B;
+  --dfs-danger: #EF4444;
+  --dfs-purple: #8B5CF6;
+  --dfs-cyan: #06B6D4;
+  --dfs-orange: #F97316;
+  --dfs-header-bg: rgba(255,255,255,0.85);
+  --dfs-header-border: rgba(229,232,236,0.8);
+  --dfs-stat-card-bg: #FFFFFF;
+  --dfs-stat-card-hover: #F9FAFB;
+  --dfs-table-stripe: rgba(79,110,247,0.015);
+  --dfs-table-hover: rgba(79,110,247,0.04);
+  --dfs-input-bg: #FFFFFF;
+  --dfs-chart-grid: #E5E8EC;
+  --dfs-chart-text: #9CA3AF;
+  --dfs-badge-bg: rgba(79,110,247,0.08);
+  --dfs-scrollbar-thumb: rgba(0,0,0,0.10);
+  --dfs-scrollbar-track: transparent;
+}
+
+/* ===== Dark Theme ===== */
+.dashboard-fullscreen-page.theme-dark {
+  --dfs-bg: #0F1119;
+  --dfs-bg-gradient: linear-gradient(135deg, #0D0F16 0%, #0F1119 50%, #11131D 100%);
+  --dfs-panel-bg: #1A1D2E;
+  --dfs-panel-border: #2A2D3E;
+  --dfs-panel-shadow: 0 1px 3px rgba(0,0,0,0.2), 0 1px 2px rgba(0,0,0,0.15);
+  --dfs-panel-hover-shadow: 0 4px 16px rgba(0,0,0,0.3);
+  --dfs-text-primary: #E4E6F0;
+  --dfs-text-secondary: #8B8FA3;
+  --dfs-text-tertiary: #5E6278;
+  --dfs-accent: #6C8CFF;
+  --dfs-accent-light: rgba(108,140,255,0.10);
+  --dfs-accent-hover: #829CFF;
+  --dfs-success: #34D399;
+  --dfs-warning: #FBBF24;
+  --dfs-danger: #F87171;
+  --dfs-purple: #A78BFA;
+  --dfs-cyan: #22D3EE;
+  --dfs-orange: #FB923C;
+  --dfs-header-bg: rgba(26,29,46,0.85);
+  --dfs-header-border: rgba(42,45,62,0.8);
+  --dfs-stat-card-bg: #1E2132;
+  --dfs-stat-card-hover: #22263A;
+  --dfs-table-stripe: rgba(108,140,255,0.02);
+  --dfs-table-hover: rgba(108,140,255,0.06);
+  --dfs-input-bg: #1A1D2E;
+  --dfs-chart-grid: #2A2D3E;
+  --dfs-chart-text: #5E6278;
+  --dfs-badge-bg: rgba(108,140,255,0.12);
+  --dfs-scrollbar-thumb: rgba(255,255,255,0.08);
+  --dfs-scrollbar-track: transparent;
+}
+
+/* ===== 基础样式 ===== */
+.dashboard-fullscreen-page {
+  padding: 0 !important;
+  max-width: none !important;
+  min-height: 100vh;
+  height: 100vh;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  color: var(--dfs-text-primary);
+  background: var(--dfs-bg);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.dashboard-fullscreen-page::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--dfs-bg-gradient);
+  transition: background 0.3s ease;
+}
+
+/* ===== 头部栏 ===== */
+.dfs-header {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 20px;
+  background: var(--dfs-header-bg);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--dfs-header-border);
+  transition: all 0.3s ease;
+}
+
+.dfs-header-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--dfs-text-primary);
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dfs-header-title .accent-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--dfs-accent);
+  box-shadow: 0 0 8px var(--dfs-accent);
+  animation: dfsPulse 2s ease-in-out infinite;
+}
+
+@keyframes dfsPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.5); }
+}
+
+.dfs-header-subtitle {
+  font-size: 11px;
+  color: var(--dfs-text-tertiary);
+  margin-top: 2px;
+  letter-spacing: 0.5px;
+}
+
+.dfs-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dfs-theme-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid var(--dfs-panel-border);
+  background: var(--dfs-panel-bg);
+  color: var(--dfs-text-secondary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  transition: all 0.2s ease;
+}
+
+.dfs-theme-btn:hover {
+  border-color: var(--dfs-accent);
+  color: var(--dfs-accent);
+  background: var(--dfs-accent-light);
+}
+
+.dfs-clock {
+  font-family: 'SF Mono', 'Consolas', 'Courier New', monospace;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--dfs-text-secondary);
+  padding: 4px 12px;
+  border-radius: 6px;
+  background: var(--dfs-accent-light);
+  border: 1px solid var(--dfs-panel-border);
+}
+
+.dfs-action-btn {
+  padding: 5px 12px;
+  border-radius: 7px;
+  border: 1px solid var(--dfs-panel-border);
+  background: var(--dfs-panel-bg);
+  color: var(--dfs-text-secondary);
+  cursor: pointer;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.2s ease;
+}
+
+.dfs-action-btn:hover {
+  border-color: var(--dfs-accent);
+  color: var(--dfs-accent);
+  background: var(--dfs-accent-light);
+}
+
+/* ===== 网格系统 ===== */
+.dfs-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 1.5fr 1fr;
+  grid-template-rows: auto 1fr 1fr;
+  gap: 12px;
+  padding: 12px 16px;
+  height: calc(100vh - 56px);
+  min-height: 0;
+}
+
+.dfs-area {
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 网格区域分配 */
+.dfs-stats     { grid-column: 1 / -1; grid-row: 1; }
+.dfs-coverage  { grid-column: 1; grid-row: 2; }
+.dfs-databoard { grid-column: 2; grid-row: 2; }
+.dfs-right-top { grid-column: 3; grid-row: 2; overflow-y: auto; }
+.dfs-schedule  { grid-column: 1; grid-row: 3; }
+.dfs-heatmap   { grid-column: 2; grid-row: 3; }
+.dfs-right-bot { grid-column: 3; grid-row: 3; overflow-y: auto; }
+
+/* ===== 面板卡片 (SnowAdmin Panel) ===== */
+.dfs-panel {
+  background: var(--dfs-panel-bg);
+  border: 1px solid var(--dfs-panel-border);
+  border-radius: 10px;
+  box-shadow: var(--dfs-panel-shadow);
+  transition: all 0.25s ease;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.dfs-panel:hover {
+  box-shadow: var(--dfs-panel-hover-shadow);
+}
+
+.dfs-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--dfs-panel-border);
+  flex-shrink: 0;
+}
+
+.dfs-panel-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--dfs-text-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dfs-panel-title::before {
+  content: '';
+  width: 3px;
+  height: 14px;
+  border-radius: 2px;
+  background: var(--dfs-accent);
+}
+
+.dfs-panel-body {
+  padding: 14px 16px;
+  flex: 1;
+  overflow: auto;
+  min-height: 0;
+}
+
+.dfs-panel-body.no-padding {
+  padding: 0;
+}
+
+/* ===== 统计卡片行 ===== */
+.dfs-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  height: 100%;
+}
+
+.dfs-stat-card {
+  background: var(--dfs-stat-card-bg);
+  border: 1px solid var(--dfs-panel-border);
+  border-radius: 10px;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  transition: all 0.25s ease;
+  cursor: default;
+  position: relative;
+  overflow: hidden;
+}
+
+.dfs-stat-card:hover {
+  background: var(--dfs-stat-card-hover);
+  border-color: var(--dfs-accent);
+  box-shadow: var(--dfs-panel-hover-shadow);
+  transform: translateY(-1px);
+}
+
+.dfs-stat-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.dfs-stat-icon.accent { background: rgba(79,110,247,0.1); color: var(--dfs-accent); }
+.dfs-stat-icon.cyan { background: rgba(6,182,212,0.1); color: var(--dfs-cyan); }
+.dfs-stat-icon.warning { background: rgba(245,158,11,0.1); color: var(--dfs-warning); }
+.dfs-stat-icon.purple { background: rgba(139,92,246,0.1); color: var(--dfs-purple); }
+
+.dfs-stat-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.dfs-stat-value {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--dfs-text-primary);
+  line-height: 1;
+  font-family: 'DIN Alternate', 'Inter', -apple-system, sans-serif;
+  letter-spacing: -0.5px;
+}
+
+.dfs-stat-label {
+  font-size: 12px;
+  color: var(--dfs-text-tertiary);
+  margin-top: 4px;
+  font-weight: 500;
+}
+
+.dfs-stat-trend {
+  font-size: 11px;
+  margin-top: 2px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.dfs-stat-trend.up { color: var(--dfs-success); }
+.dfs-stat-trend.down { color: var(--dfs-danger); }
+
+/* ===== Recharts 覆盖 ===== */
+.dfs-panel-body .recharts-default-tooltip {
+  border-radius: 8px !important;
+  border: 1px solid var(--dfs-panel-border) !important;
+  background: var(--dfs-panel-bg) !important;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.1) !important;
+  padding: 8px 12px !important;
+}
+
+.dfs-panel-body .recharts-tooltip-label {
+  color: var(--dfs-text-primary) !important;
+  font-weight: 600 !important;
+  font-size: 12px !important;
+}
+
+.dfs-panel-body .recharts-tooltip-item {
+  color: var(--dfs-text-secondary) !important;
+  font-size: 11px !important;
+}
+
+.dfs-panel-body .recharts-cartesian-grid-horizontal line,
+.dfs-panel-body .recharts-cartesian-grid-vertical line {
+  stroke: var(--dfs-chart-grid) !important;
+}
+
+.dfs-panel-body .recharts-cartesian-axis-tick text {
+  fill: var(--dfs-chart-text) !important;
+  font-size: 10px !important;
+}
+
+.dfs-panel-body .recharts-legend-item-text {
+  color: var(--dfs-text-secondary) !important;
+  font-size: 11px !important;
+}
+
+/* ===== 工作量趋势区域 ===== */
+.dfs-workload-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 16px;
+  align-items: center;
+}
+
+.dfs-mini-stat {
+  text-align: center;
+}
+
+.dfs-mini-stat-value {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--dfs-text-primary);
+  font-family: 'DIN Alternate', 'Inter', sans-serif;
+}
+
+.dfs-mini-stat-label {
+  font-size: 11px;
+  color: var(--dfs-text-tertiary);
+  margin-top: 2px;
+}
+
+.dfs-busy-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dfs-busy-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dfs-busy-label {
+  width: 36px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--dfs-text-secondary);
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.dfs-busy-track {
+  flex: 1;
+  height: 10px;
+  border-radius: 5px;
+  background: var(--dfs-accent-light);
+  overflow: hidden;
+}
+
+.dfs-busy-fill {
+  height: 100%;
+  border-radius: 5px;
+  transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dfs-busy-fill.high { background: var(--dfs-danger); }
+.dfs-busy-fill.medium { background: var(--dfs-warning); }
+.dfs-busy-fill.low { background: var(--dfs-success); }
+
+.dfs-busy-count {
+  width: 30px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--dfs-text-primary);
+  text-align: right;
+  flex-shrink: 0;
+}
+
+/* ===== 今日排班列表 ===== */
+.dfs-schedule-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.dfs-schedule-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-radius: 6px;
+  transition: background 0.15s ease;
+}
+
+.dfs-schedule-item:hover {
+  background: var(--dfs-table-hover);
+}
+
+.dfs-schedule-user {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dfs-schedule-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.dfs-schedule-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--dfs-text-primary);
+}
+
+.dfs-schedule-tag {
+  font-size: 10px;
+  padding: 1px 8px;
+  border-radius: 4px;
+  font-weight: 500;
+  background: var(--dfs-badge-bg);
+  color: var(--dfs-accent);
+  border: 1px solid var(--dfs-accent-light);
+}
+
+.dfs-schedule-time {
+  font-size: 11px;
+  color: var(--dfs-text-tertiary);
+  font-family: 'SF Mono', 'Consolas', monospace;
+}
+
+.dfs-schedule-empty {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--dfs-text-tertiary);
+  font-size: 13px;
+}
+
+/* ===== 关键指标圆环 ===== */
+.dfs-metrics-row {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 8px 0;
+}
+
+.dfs-ring {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.dfs-ring-outer {
+  position: relative;
+  width: 64px;
+  height: 64px;
+}
+
+.dfs-ring-svg {
+  transform: rotate(-90deg);
+  width: 64px;
+  height: 64px;
+}
+
+.dfs-ring-track {
+  fill: none;
+  stroke: var(--dfs-accent-light);
+  stroke-width: 6;
+}
+
+.dfs-ring-fill {
+  fill: none;
+  stroke: var(--dfs-accent);
+  stroke-width: 6;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dfs-ring-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.dfs-ring-value {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--dfs-text-primary);
+  line-height: 1;
+}
+
+.dfs-ring-label {
+  font-size: 9px;
+  color: var(--dfs-text-tertiary);
+  margin-top: 2px;
+}
+
+/* ===== 热力图 (Weekly Heatmap) ===== */
+.dfs-heatmap-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 3px;
+}
+
+.dfs-heatmap-table th {
+  text-align: center;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--dfs-text-tertiary);
+  padding: 2px 4px;
+}
+
+.dfs-heatmap-table td {
+  text-align: center;
+  padding: 2px;
+}
+
+.dfs-heatmap-cell-inner {
+  width: 100%;
+  aspect-ratio: 1;
+  min-width: 24px;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff;
+  transition: all 0.2s ease;
+  cursor: default;
+  position: relative;
+}
+
+.dfs-heatmap-cell-inner:hover {
+  transform: scale(1.25);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  z-index: 2;
+}
+
+.dfs-heatmap-cell-inner.empty {
+  background: var(--dfs-accent-light);
+  color: var(--dfs-text-tertiary);
+  font-weight: 400;
+}
+
+.dfs-heatmap-label {
+  text-align: left;
+  padding: 2px 8px;
+}
+
+.dfs-heatmap-label span {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--dfs-text-secondary);
+}
+
+.dfs-heatmap-today {
+  box-shadow: 0 0 0 2px var(--dfs-accent);
+}
+
+/* ===== 待处理告警 ===== */
+.dfs-alert-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dfs-alert-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--dfs-accent-light);
+  border: 1px solid var(--dfs-panel-border);
+  transition: all 0.2s ease;
+}
+
+.dfs-alert-item:hover {
+  border-color: var(--dfs-accent);
+  background: rgba(245,158,11,0.08);
+}
+
+.dfs-alert-icon {
+  font-size: 16px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.dfs-alert-icon.warning { color: var(--dfs-warning); }
+.dfs-alert-icon.danger { color: var(--dfs-danger); }
+
+.dfs-alert-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.dfs-alert-text {
+  font-size: 12px;
+  color: var(--dfs-text-primary);
+  font-weight: 500;
+}
+
+.dfs-alert-count {
+  font-size: 11px;
+  color: var(--dfs-text-tertiary);
+  margin-top: 2px;
+}
+
+.dfs-alert-empty {
+  text-align: center;
+  padding: 20px;
+  color: var(--dfs-text-tertiary);
+  font-size: 12px;
+}
+
+/* ===== 最近动态 ===== */
+.dfs-activity-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.dfs-activity-item {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--dfs-chart-grid);
+  transition: background 0.15s ease;
+  border-radius: 4px;
+  padding-left: 6px;
+  margin-left: -6px;
+}
+
+.dfs-activity-item:last-child {
+  border-bottom: none;
+}
+
+.dfs-activity-item:hover {
+  background: var(--dfs-table-hover);
+}
+
+.dfs-activity-user {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--dfs-accent);
+}
+
+.dfs-activity-action {
+  font-size: 12px;
+  color: var(--dfs-text-secondary);
+}
+
+.dfs-activity-detail {
+  font-size: 11px;
+  color: var(--dfs-text-tertiary);
+  margin-top: 2px;
+}
+
+.dfs-activity-time {
+  font-size: 10px;
+  color: var(--dfs-text-tertiary);
+}
+
+/* ===== 弹窗遮罩 ===== */
+.dfs-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dfs-modal {
+  background: var(--dfs-panel-bg);
+  border: 1px solid var(--dfs-panel-border);
+  border-radius: 14px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+  padding: 24px;
+  max-width: 480px;
+  width: 90%;
+}
+
+.dfs-modal-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--dfs-text-primary);
+  margin-bottom: 8px;
+}
+
+.dfs-modal-body {
+  font-size: 13px;
+  color: var(--dfs-text-secondary);
+  line-height: 1.6;
+}
+
+.dfs-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+/* ===== 加载状态 ===== */
+.dfs-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+}
+
+.dfs-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--dfs-panel-border);
+  border-top-color: var(--dfs-accent);
+  border-radius: 50%;
+  animation: dfsSpin 0.8s linear infinite;
+}
+
+@keyframes dfsSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* ===== 滚动条 ===== */
+.dfs-area::-webkit-scrollbar,
+.dfs-panel-body::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+.dfs-area::-webkit-scrollbar-track,
+.dfs-panel-body::-webkit-scrollbar-track {
+  background: var(--dfs-scrollbar-track);
+}
+
+.dfs-area::-webkit-scrollbar-thumb,
+.dfs-panel-body::-webkit-scrollbar-thumb {
+  background: var(--dfs-scrollbar-thumb);
+  border-radius: 2px;
+}
+
+.dfs-area::-webkit-scrollbar-thumb:hover,
+.dfs-panel-body::-webkit-scrollbar-thumb:hover {
+  background: var(--dfs-text-tertiary);
+}
+
+/* ===== 大屏退出/全屏隐藏 ===== */
+.dashboard-fullscreen-page + .arco-layout-sider,
+body:has(.dashboard-fullscreen-page) .arco-layout-sider {
+  display: none !important;
+}
+body:has(.dashboard-fullscreen-page) .arco-layout-content {
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.dashboard-fullscreen-page::-webkit-scrollbar { width: 0; display: none; }
+
+/* ===== 全局隐藏规则 ===== */
+.dfs-hidden { display: none !important; }
+
+/* ===== 颜色辅助 ===== */
+.dfs-text-success { color: var(--dfs-success); }
+.dfs-text-warning { color: var(--dfs-warning); }
+.dfs-text-danger { color: var(--dfs-danger); }
+.dfs-text-accent { color: var(--dfs-accent); }
+.dfs-text-purple { color: var(--dfs-purple); }
+
+/* ===== 响应式 ===== */
+@media (max-width: 1400px) {
+  .dfs-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto 1fr 1fr 1fr;
+  }
+  .dfs-right-top { grid-column: 1 / -1; grid-row: 3; }
+  .dfs-schedule { grid-column: 1; grid-row: 4; }
+  .dfs-heatmap { grid-column: 2; grid-row: 4; }
+  .dfs-right-bot { display: none; }
+  .dfs-stats-grid { grid-template-columns: repeat(4, 1fr); }
+}

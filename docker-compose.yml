@@ -1,0 +1,21 @@
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - NODE_ENV=production
+      - DB_PATH=./data/scheduling.db
+      - JWT_SECRET=change-me-in-production
+      - CORS_ORIGINS=http://localhost:3000
+      # AI 配置（按需填写）
+      # - AI_API_KEY=your-api-key
+      # - AI_MODEL=gpt-4o
+      # - AI_BASE_URL=https://api.openai.com/v1
+    volumes:
+      - app-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  app-data:

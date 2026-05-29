@@ -1,0 +1,89 @@
+- generic [ref=e3]:
+  - complementary [ref=e4]:
+    - generic [ref=e5]:
+      - generic [ref=e6]:
+        - img [ref=e7]
+        - generic [ref=e9]: AI智能排班系统
+      - menu [ref=e11]:
+        - generic [ref=e12]:
+          - menuitem "仪表盘" [ref=e13] [cursor=pointer]
+          - menuitem "我的工作台" [ref=e14] [cursor=pointer]
+          - menuitem "排班管理" [ref=e15] [cursor=pointer]
+          - menuitem "员工管理" [ref=e16] [cursor=pointer]
+          - menuitem "部门管理" [ref=e17] [cursor=pointer]
+          - menuitem "班次管理" [ref=e18] [cursor=pointer]
+          - menuitem "AI助手" [ref=e19] [cursor=pointer]
+          - menuitem "请假管理" [ref=e20] [cursor=pointer]
+          - menuitem "假期余额" [ref=e21] [cursor=pointer]
+          - menuitem "换班管理" [ref=e22] [cursor=pointer]
+          - menuitem "排班模板" [ref=e23] [cursor=pointer]
+          - menuitem "报表中心" [ref=e24] [cursor=pointer]
+          - menuitem "工作量数据" [ref=e25] [cursor=pointer]
+          - menuitem "操作日志" [ref=e26] [cursor=pointer]
+          - menuitem "消息通知" [ref=e27] [cursor=pointer]
+          - menuitem "系统设置" [ref=e28] [cursor=pointer]
+          - menuitem "API接口指引" [ref=e29] [cursor=pointer]
+  - generic [ref=e30]:
+    - generic [ref=e31]:
+      - button [ref=e32] [cursor=pointer]:
+        - img [ref=e33]
+      - generic [ref=e35]:
+        - button [ref=e37] [cursor=pointer]:
+          - img [ref=e38]
+        - generic [ref=e40] [cursor=pointer]:
+          - generic [ref=e42]: 系
+          - generic [ref=e43]:
+            - generic [ref=e44]: 系统管理员
+            - generic [ref=e45]: 管理员
+    - main [ref=e46]:
+      - generic [ref=e48]:
+        - generic [ref=e49]:
+          - heading "员工管理" [level=2] [ref=e50]
+          - generic [ref=e51]:
+            - button "导出 Excel" [ref=e53] [cursor=pointer]:
+              - img [ref=e54]
+              - text: 导出 Excel
+            - button "下载模板" [ref=e57] [cursor=pointer]:
+              - img [ref=e58]
+              - text: 下载模板
+            - button "导入 Excel" [ref=e61] [cursor=pointer]:
+              - img [ref=e62]
+              - text: 导入 Excel
+            - button "添加员工" [ref=e65] [cursor=pointer]:
+              - img [ref=e66]
+              - text: 添加员工
+        - generic [ref=e69]:
+          - generic [ref=e70]:
+            - generic [ref=e73]:
+              - img [ref=e75]
+              - textbox "搜索姓名/用户名" [ref=e77]
+            - combobox [ref=e78] [cursor=pointer]:
+              - generic "全部部门" [ref=e79]:
+                - generic [ref=e80]:
+                  - textbox:
+                    - /placeholder: 筛选部门
+                  - generic [ref=e81]: 全部部门
+                - img [ref=e84]
+          - table [ref=e92]:
+            - rowgroup [ref=e102]:
+              - row "姓名 用户名 角色 部门 邮箱 电话 状态 操作" [ref=e103]:
+                - columnheader "姓名" [ref=e104]:
+                  - generic [ref=e105]: 姓名
+                - columnheader "用户名" [ref=e106]:
+                  - generic [ref=e107]: 用户名
+                - columnheader "角色" [ref=e108]:
+                  - generic [ref=e109]: 角色
+                - columnheader "部门" [ref=e110]:
+                  - generic [ref=e111]: 部门
+                - columnheader "邮箱" [ref=e112]:
+                  - generic [ref=e113]: 邮箱
+                - columnheader "电话" [ref=e114]:
+                  - generic [ref=e115]: 电话
+                - columnheader "状态" [ref=e116]:
+                  - generic [ref=e117]: 状态
+                - columnheader "操作" [ref=e118]:
+                  - generic [ref=e119]: 操作
+            - rowgroup [ref=e120]:
+              - row "暂无员工数据，点击上方按钮添加" [ref=e121]:
+                - cell "暂无员工数据，点击上方按钮添加" [ref=e122]:
+                  - generic [ref=e123]: 暂无员工数据，点击上方按钮添加

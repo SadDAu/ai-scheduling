@@ -1,0 +1,132 @@
+- generic [ref=e3]:
+  - complementary [ref=e4]:
+    - generic [ref=e5]:
+      - img [ref=e6]
+      - generic [ref=e9]: AI智能排班系统
+    - list [ref=e12]:
+      - listitem [ref=e13] [cursor=pointer]:
+        - img [ref=e14]
+        - generic [ref=e16]: 仪表盘
+      - listitem [ref=e17] [cursor=pointer]:
+        - img [ref=e18]
+        - generic [ref=e20]: 我的工作台
+      - listitem [ref=e21] [cursor=pointer]:
+        - img [ref=e22]
+        - generic [ref=e24]: 排班管理
+      - listitem [ref=e25] [cursor=pointer]:
+        - img [ref=e26]
+        - generic [ref=e28]: 员工管理
+      - listitem [ref=e29] [cursor=pointer]:
+        - img [ref=e30]
+        - generic [ref=e32]: 部门管理
+      - listitem [ref=e33] [cursor=pointer]:
+        - img [ref=e34]
+        - generic [ref=e36]: 班次管理
+      - listitem [ref=e37] [cursor=pointer]:
+        - img [ref=e38]
+        - generic [ref=e41]: AI助手
+      - listitem [ref=e42] [cursor=pointer]:
+        - img [ref=e43]
+        - generic [ref=e45]: 请假管理
+      - listitem [ref=e46] [cursor=pointer]:
+        - img [ref=e47]
+        - generic [ref=e49]: 假期余额
+      - listitem [ref=e50] [cursor=pointer]:
+        - img [ref=e51]
+        - generic [ref=e53]: 换班管理
+      - listitem [ref=e54] [cursor=pointer]:
+        - img [ref=e55]
+        - generic [ref=e57]: 排班模板
+      - listitem [ref=e58] [cursor=pointer]:
+        - img [ref=e59]
+        - generic [ref=e61]: 报表中心
+      - listitem [ref=e62] [cursor=pointer]:
+        - img [ref=e63]
+        - generic [ref=e65]: 操作日志
+      - listitem [ref=e66] [cursor=pointer]:
+        - img [ref=e67]
+        - generic [ref=e69]: 消息通知
+      - listitem [ref=e70] [cursor=pointer]:
+        - img [ref=e71]
+        - generic [ref=e73]: 系统设置
+      - listitem [ref=e74] [cursor=pointer]:
+        - img [ref=e75]
+        - generic [ref=e78]: API接口指引
+  - generic [ref=e79]:
+    - banner [ref=e80]:
+      - button [ref=e81] [cursor=pointer]:
+        - img [ref=e82]
+      - generic [ref=e84]:
+        - button [ref=e86] [cursor=pointer]:
+          - img [ref=e87]
+        - generic [ref=e89] [cursor=pointer]:
+          - generic [ref=e91]: 系
+          - generic [ref=e92]:
+            - generic [ref=e93]: 系统管理员
+            - generic [ref=e94]: 管理员
+    - main [ref=e95]:
+      - generic [ref=e97]:
+        - generic [ref=e98]:
+          - heading "班次管理" [level=2] [ref=e99]
+          - generic [ref=e100]:
+            - generic [ref=e104]:
+              - textbox "按部门筛选" [ref=e105]: 全部部门
+              - img [ref=e107]
+            - button "添加班次" [ref=e109] [cursor=pointer]:
+              - img [ref=e110]
+              - generic [ref=e112]: 添加班次
+        - generic [ref=e113]:
+          - generic [ref=e114]:
+            - generic [ref=e115]: 通
+            - generic [ref=e116]: 通用班次（未指定部门）
+            - generic [ref=e118]: 4 个班次
+            - generic [ref=e119]:
+              - img [ref=e120]
+              - generic "含夜班" [ref=e122]
+          - generic [ref=e123]:
+            - generic [ref=e125]:
+              - generic [ref=e128]:
+                - button "编辑" [ref=e130] [cursor=pointer]:
+                  - generic [ref=e131]: 编辑
+                - button "删除" [ref=e133] [cursor=pointer]:
+                  - generic [ref=e134]: 删除
+              - generic [ref=e135]:
+                - generic [ref=e136]:
+                  - generic [ref=e138]: 夜班
+                  - generic [ref=e139]:
+                    - img [ref=e140]
+                    - generic "夜班" [ref=e142]
+                - generic [ref=e143]: 00:00 - 08:00
+            - generic [ref=e145]:
+              - generic [ref=e148]:
+                - button "编辑" [ref=e150] [cursor=pointer]:
+                  - generic [ref=e151]: 编辑
+                - button "删除" [ref=e153] [cursor=pointer]:
+                  - generic [ref=e154]: 删除
+              - generic [ref=e155]:
+                - generic [ref=e156]:
+                  - generic [ref=e158]: 早班
+                  - text: "0"
+                - generic [ref=e159]: 08:00 - 16:00
+            - generic [ref=e161]:
+              - generic [ref=e164]:
+                - button "编辑" [ref=e166] [cursor=pointer]:
+                  - generic [ref=e167]: 编辑
+                - button "删除" [ref=e169] [cursor=pointer]:
+                  - generic [ref=e170]: 删除
+              - generic [ref=e171]:
+                - generic [ref=e172]:
+                  - generic [ref=e174]: 中班
+                  - text: "0"
+                - generic [ref=e175]: 12:00 - 20:00
+            - generic [ref=e177]:
+              - generic [ref=e180]:
+                - button "编辑" [ref=e182] [cursor=pointer]:
+                  - generic [ref=e183]: 编辑
+                - button "删除" [ref=e185] [cursor=pointer]:
+                  - generic [ref=e186]: 删除
+              - generic [ref=e187]:
+                - generic [ref=e188]:
+                  - generic [ref=e190]: 晚班
+                  - text: "0"
+                - generic [ref=e191]: 16:00 - 00:00

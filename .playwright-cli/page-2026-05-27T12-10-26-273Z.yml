@@ -1,0 +1,146 @@
+- generic [ref=e3]:
+  - complementary [ref=e4]:
+    - generic [ref=e5]:
+      - img [ref=e6]
+      - generic [ref=e9]: AI智能排班系统
+    - list [ref=e12]:
+      - listitem [ref=e13] [cursor=pointer]:
+        - img [ref=e14]
+        - generic [ref=e16]: 仪表盘
+      - listitem [ref=e17] [cursor=pointer]:
+        - img [ref=e18]
+        - generic [ref=e20]: 我的工作台
+      - listitem [ref=e21] [cursor=pointer]:
+        - img [ref=e22]
+        - generic [ref=e24]: 排班管理
+      - listitem [ref=e25] [cursor=pointer]:
+        - img [ref=e26]
+        - generic [ref=e28]: 员工管理
+      - listitem [ref=e29] [cursor=pointer]:
+        - img [ref=e30]
+        - generic [ref=e32]: 部门管理
+      - listitem [ref=e33] [cursor=pointer]:
+        - img [ref=e34]
+        - generic [ref=e36]: 班次管理
+      - listitem [ref=e37] [cursor=pointer]:
+        - img [ref=e38]
+        - generic [ref=e41]: AI助手
+      - listitem [ref=e42] [cursor=pointer]:
+        - img [ref=e43]
+        - generic [ref=e45]: 请假管理
+      - listitem [ref=e46] [cursor=pointer]:
+        - img [ref=e47]
+        - generic [ref=e49]: 假期余额
+      - listitem [ref=e50] [cursor=pointer]:
+        - img [ref=e51]
+        - generic [ref=e53]: 换班管理
+      - listitem [ref=e54] [cursor=pointer]:
+        - img [ref=e55]
+        - generic [ref=e57]: 排班模板
+      - listitem [ref=e58] [cursor=pointer]:
+        - img [ref=e59]
+        - generic [ref=e61]: 报表中心
+      - listitem [ref=e62] [cursor=pointer]:
+        - img [ref=e63]
+        - generic [ref=e65]: 操作日志
+      - listitem [ref=e66] [cursor=pointer]:
+        - img [ref=e67]
+        - generic [ref=e69]: 消息通知
+      - listitem [ref=e70] [cursor=pointer]:
+        - img [ref=e71]
+        - generic [ref=e73]: 系统设置
+      - listitem [ref=e74] [cursor=pointer]:
+        - img [ref=e75]
+        - generic [ref=e78]: API接口指引
+  - generic [ref=e79]:
+    - banner [ref=e80]:
+      - button [ref=e81] [cursor=pointer]:
+        - img [ref=e82]
+      - generic [ref=e84]:
+        - button [ref=e86] [cursor=pointer]:
+          - img [ref=e87]
+        - generic [ref=e89] [cursor=pointer]:
+          - generic [ref=e91]: 系
+          - generic [ref=e92]:
+            - generic [ref=e93]: 系统管理员
+            - generic [ref=e94]: 管理员
+    - main [ref=e95]:
+      - generic [ref=e97]:
+        - generic [ref=e98]:
+          - heading "AI智能排班助手" [level=2] [ref=e99]:
+            - img [ref=e100]
+            - text: AI智能排班助手
+          - generic [ref=e103]:
+            - generic [ref=e107]:
+              - textbox "选择部门" [ref=e108]
+              - img [ref=e110]
+            - img [ref=e113]
+            - button [ref=e115] [cursor=pointer]:
+              - img [ref=e116]
+            - button [ref=e118] [cursor=pointer]:
+              - img [ref=e119]
+            - button [ref=e121] [cursor=pointer]:
+              - img [ref=e122]
+        - generic [ref=e124]:
+          - generic [ref=e128]: 历史负荷预测排班
+          - generic [ref=e129]:
+            - generic [ref=e130]: 根据最近几周历史排班负荷，生成接下来一周期的预测排班方案。
+            - generic [ref=e131]:
+              - generic [ref=e135]:
+                - textbox "开始日期" [ref=e136]
+                - img [ref=e138]
+              - generic [ref=e146]:
+                - textbox "结束日期" [ref=e147]
+                - img [ref=e149]
+              - generic [ref=e157]:
+                - textbox "历史跨度" [ref=e158]
+                - img [ref=e160]
+              - generic [ref=e165]:
+                - textbox "繁忙程度" [ref=e166]
+                - img [ref=e168]
+            - textbox "输入历史排班数据或忙碌说明（可选），例如：上周有连续两个高峰日、员工请假较多等。" [ref=e172]
+            - generic [ref=e173]:
+              - button "生成预测排班" [ref=e174] [cursor=pointer]:
+                - img [ref=e175]
+                - generic [ref=e177]: 生成预测排班
+              - button "AI自动生成排班" [ref=e178] [cursor=pointer]:
+                - img [ref=e179]
+                - generic [ref=e182]: AI自动生成排班
+              - button "AI冲突分析" [ref=e183] [cursor=pointer]:
+                - img [ref=e184]
+                - generic [ref=e186]: AI冲突分析
+              - generic [ref=e187]: 生成结果以对话形式显示，含 JSON 可直接导入
+        - generic [ref=e188]:
+          - generic [ref=e189]:
+            - generic [ref=e190]:
+              - button "生成本周排班" [ref=e191] [cursor=pointer]:
+                - img [ref=e192]
+                - generic [ref=e194]: 生成本周排班
+              - button "优化当前排班" [ref=e195] [cursor=pointer]:
+                - img [ref=e196]
+                - generic [ref=e198]: 优化当前排班
+              - button "分析排班冲突" [ref=e199] [cursor=pointer]:
+                - img [ref=e200]
+                - generic [ref=e202]: 分析排班冲突
+              - button "推荐换班方案" [ref=e203] [cursor=pointer]:
+                - img [ref=e204]
+                - generic [ref=e206]: 推荐换班方案
+              - button "预测未来排班" [ref=e207] [cursor=pointer]:
+                - img [ref=e208]
+                - generic [ref=e210]: 预测未来排班
+            - generic [ref=e212]:
+              - img [ref=e213]
+              - generic [ref=e216]: AI排班助手
+              - generic [ref=e217]: 选择快捷指令或输入你的排班需求开始对话
+            - generic [ref=e218]:
+              - generic [ref=e219]:
+                - textbox "描述你的排班需求，如：帮我安排下周技术部的排班..." [ref=e222]
+                - generic [ref=e223]:
+                  - img [ref=e224]
+                  - generic [ref=e227]: 发送
+              - generic [ref=e228]:
+                - textbox "快捷指令名称" [ref=e231]
+                - generic [ref=e233]: 保存为快捷指令
+          - generic [ref=e235]:
+            - generic [ref=e241]: AI 实时输出
+            - generic [ref=e243]: AI 输出内容将在此实时显示...

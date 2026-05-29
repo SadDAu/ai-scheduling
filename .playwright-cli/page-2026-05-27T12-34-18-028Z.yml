@@ -1,0 +1,304 @@
+- generic [ref=e1]:
+  - generic [ref=e71]:
+    - complementary [ref=e72]:
+      - generic [ref=e73]:
+        - generic [ref=e74]:
+          - img [ref=e75]
+          - text: AI智能排班系统
+        - menu [ref=e78]:
+          - generic [ref=e79]:
+            - menuitem "仪表盘" [ref=e80] [cursor=pointer]
+            - menuitem "我的工作台" [ref=e81] [cursor=pointer]
+            - menuitem "排班管理" [ref=e82] [cursor=pointer]
+            - menuitem "员工管理" [ref=e83] [cursor=pointer]
+            - menuitem "部门管理" [ref=e84] [cursor=pointer]
+            - menuitem "班次管理" [ref=e85] [cursor=pointer]
+            - menuitem "AI助手" [ref=e86] [cursor=pointer]
+            - menuitem "请假管理" [ref=e87] [cursor=pointer]
+            - menuitem "假期余额" [ref=e88] [cursor=pointer]
+            - menuitem "换班管理" [ref=e89] [cursor=pointer]
+            - menuitem "排班模板" [ref=e90] [cursor=pointer]
+            - menuitem "报表中心" [ref=e91] [cursor=pointer]
+            - menuitem "操作日志" [ref=e92] [cursor=pointer]
+            - menuitem "消息通知" [ref=e93] [cursor=pointer]
+            - menuitem "系统设置" [ref=e94] [cursor=pointer]
+            - menuitem "API接口指引" [ref=e95] [cursor=pointer]
+            - menuitem "工作量数据" [ref=e96] [cursor=pointer]
+    - generic [ref=e97]:
+      - generic [ref=e98]:
+        - button [ref=e99] [cursor=pointer]:
+          - img [ref=e100]
+        - generic [ref=e102]:
+          - button [ref=e104] [cursor=pointer]:
+            - img [ref=e105]
+          - generic [ref=e107]:
+            - generic [ref=e109]: 系
+            - generic [ref=e110]:
+              - generic [ref=e111]: 系统管理员
+              - generic [ref=e112]: 管理员
+      - main [ref=e113]:
+        - generic [ref=e115]:
+          - generic [ref=e116]:
+            - generic [ref=e117]:
+              - heading "仪表盘" [level=2] [ref=e118]
+              - paragraph [ref=e119]: 欢迎回来，以下是你今天的排班概览
+            - generic [ref=e120]:
+              - generic [ref=e121]:
+                - img [ref=e122]
+                - generic [ref=e124]: 20:34:17
+                - generic [ref=e125]: 5月27日 周三
+              - button "登录页配置" [ref=e126] [cursor=pointer]:
+                - img [ref=e127]
+                - text: 登录页配置
+              - button "自定义布局" [ref=e130] [cursor=pointer]:
+                - img [ref=e131]
+                - text: 自定义布局
+              - button "大屏模式" [ref=e136] [cursor=pointer]:
+                - img [ref=e137]
+                - text: 大屏模式
+          - generic [ref=e141]:
+            - generic [ref=e145]:
+              - img [ref=e147]
+              - generic [ref=e150]:
+                - generic [ref=e151]: 总员工数
+                - generic [ref=e152]: "1"
+            - generic [ref=e156]:
+              - img [ref=e158]
+              - generic [ref=e160]:
+                - generic [ref=e161]: 今日排班
+                - generic [ref=e162]: "0"
+            - generic [ref=e166]:
+              - img [ref=e168]
+              - generic [ref=e170]:
+                - generic [ref=e171]: 待审批
+                - generic [ref=e172]: "0"
+            - generic [ref=e176]:
+              - img [ref=e178]
+              - generic [ref=e180]:
+                - generic [ref=e181]: AI排班次数
+                - generic [ref=e182]: "3"
+          - generic [ref=e185]:
+            - generic [ref=e187]: 数据图表
+            - generic [ref=e189]:
+              - generic [ref=e190]:
+                - generic [ref=e191]:
+                  - img [ref=e192]:
+                    - generic [ref=e195]: 0%
+                    - generic [ref=e196]: 发布率
+                  - text: 0%
+                - generic [ref=e197]:
+                  - img [ref=e198]:
+                    - generic [ref=e201]: 100%
+                    - generic [ref=e202]: AI占比
+                  - text: 300%
+                - generic [ref=e203]:
+                  - img [ref=e204]:
+                    - generic [ref=e207]: 0%
+                    - generic [ref=e208]: 出勤率
+                  - text: 0%
+                - generic [ref=e209]:
+                  - img [ref=e210]:
+                    - generic [ref=e213]: 0%
+                    - generic [ref=e214]: 偏好覆盖
+                  - text: 0%
+              - generic [ref=e215]:
+                - generic [ref=e216]:
+                  - generic [ref=e217]: 员工
+                  - generic [ref=e220]: "1"
+                - generic [ref=e221]:
+                  - generic [ref=e222]: 部门
+                  - generic [ref=e225]: "4"
+                - generic [ref=e226]:
+                  - generic [ref=e227]: 班次
+                  - generic [ref=e230]: "4"
+                - generic [ref=e231]:
+                  - generic [ref=e232]: 今日排班
+                  - generic [ref=e234]: "0"
+                - generic [ref=e235]:
+                  - generic [ref=e236]: 待审批
+                  - generic [ref=e238]: "0"
+          - generic [ref=e239]:
+            - generic [ref=e242]:
+              - generic [ref=e244]: 24小时人力覆盖
+              - generic [ref=e246]:
+                - img [ref=e247]:
+                  - generic [ref=e248]: "0"
+                  - generic [ref=e249]: "1"
+                  - generic [ref=e250]: "1"
+                  - generic [ref=e270]: 00时
+                  - generic [ref=e271]: 04时
+                  - generic [ref=e272]: 08时
+                  - generic [ref=e273]: 12时
+                  - generic [ref=e274]: 16时
+                  - generic [ref=e275]: 20时
+                - generic [ref=e276]:
+                  - generic [ref=e277]: 在岗人数
+                  - generic [ref=e279]: 当前时段
+                  - generic [ref=e281]: 峰值 1 人
+            - generic [ref=e285]:
+              - generic [ref=e287]: 排班趋势
+              - img [ref=e290]:
+                - generic [ref=e295]: "0"
+                - generic [ref=e298]: "0"
+                - generic [ref=e301]: "0"
+                - generic [ref=e304]: "0"
+                - generic [ref=e307]: "0"
+                - generic [ref=e310]: "1"
+                - generic [ref=e313]: "0"
+                - generic [ref=e314]: 周四
+                - generic [ref=e315]: 周五
+                - generic [ref=e316]: 周六
+                - generic [ref=e317]: 周日
+                - generic [ref=e318]: 周一
+                - generic [ref=e319]: 周二
+                - generic [ref=e320]: 周三
+          - generic [ref=e321]:
+            - generic [ref=e324]:
+              - generic [ref=e326]: 今日排班 · 共 1 条 / 0 人
+              - generic [ref=e327]:
+                - generic [ref=e328]: 今日暂无排班
+                - button "查看全部" [ref=e332] [cursor=pointer]
+            - generic [ref=e336]:
+              - generic [ref=e338]: 关键指标
+              - generic [ref=e340]:
+                - generic [ref=e341]:
+                  - img [ref=e342]:
+                    - generic [ref=e345]: 0%
+                    - generic [ref=e346]: 出勤
+                  - text: 今日出勤率
+                - generic [ref=e347]:
+                  - img [ref=e348]:
+                    - generic [ref=e351]: 100%
+                    - generic [ref=e352]: 审批
+                  - text: 审批完成率
+          - generic [ref=e354]:
+            - generic [ref=e356]: 工作量数据
+            - generic [ref=e358]:
+              - generic [ref=e359]:
+                - generic [ref=e360]:
+                  - generic [ref=e361]: 总Case数
+                  - generic [ref=e362]: "0"
+                - generic [ref=e363]:
+                  - generic [ref=e364]: 平均/员工
+                  - generic [ref=e365]: "0.0"
+                - generic [ref=e366]:
+                  - generic [ref=e367]: 忙碌员工数
+                  - generic [ref=e368]: "0"
+                - generic [ref=e369]:
+                  - generic [ref=e370]: 高负载占比
+                  - generic [ref=e371]: 0%
+              - generic [ref=e372]:
+                - generic [ref=e373]: 最近7天工作量趋势
+                - generic [ref=e375]: 暂无工作量数据
+              - generic [ref=e376]:
+                - generic [ref=e377]: 员工工作量排名（Top 5）
+                - generic [ref=e379]: 暂无员工工作量数据
+          - generic [ref=e380]:
+            - generic [ref=e383]:
+              - generic [ref=e385]: 本周趋势热力图
+              - table [ref=e388]:
+                - rowgroup [ref=e389]:
+                  - row "21 周四 22 周五 23 周六 24 周日 25 周一 26 周二 27 周三" [ref=e390]:
+                    - columnheader [ref=e391]
+                    - columnheader "21 周四" [ref=e392]:
+                      - generic [ref=e393]: "21"
+                      - generic [ref=e394]: 周四
+                    - columnheader "22 周五" [ref=e395]:
+                      - generic [ref=e396]: "22"
+                      - generic [ref=e397]: 周五
+                    - columnheader "23 周六" [ref=e398]:
+                      - generic [ref=e399]: "23"
+                      - generic [ref=e400]: 周六
+                    - columnheader "24 周日" [ref=e401]:
+                      - generic [ref=e402]: "24"
+                      - generic [ref=e403]: 周日
+                    - columnheader "25 周一" [ref=e404]:
+                      - generic [ref=e405]: "25"
+                      - generic [ref=e406]: 周一
+                    - columnheader "26 周二" [ref=e407]:
+                      - generic [ref=e408]: "26"
+                      - generic [ref=e409]: 周二
+                    - columnheader "27 周三" [ref=e410]:
+                      - generic [ref=e411]: "27"
+                      - generic [ref=e412]: 周三
+                - rowgroup [ref=e413]:
+                  - row "早班 1" [ref=e414]:
+                    - cell "早班" [ref=e415]:
+                      - generic [ref=e417]: 早班
+                    - cell [ref=e418]
+                    - cell [ref=e419]
+                    - cell [ref=e420]
+                    - cell [ref=e421]
+                    - cell [ref=e422]
+                    - cell "1" [ref=e423]
+                    - cell [ref=e424]
+            - generic [ref=e428]:
+              - generic [ref=e430]: 部门人员雷达
+              - generic [ref=e432]: 部门数据不足3个，无法展示雷达图
+          - generic [ref=e435]:
+            - generic [ref=e437]: 快捷操作
+            - generic [ref=e439]:
+              - generic [ref=e440] [cursor=pointer]:
+                - img [ref=e442]
+                - generic [ref=e444]:
+                  - generic [ref=e445]: AI智能排班
+                  - generic [ref=e446]: 自动生成最优排班方案
+                - img [ref=e447]
+              - generic [ref=e449] [cursor=pointer]:
+                - img [ref=e451]
+                - generic [ref=e453]:
+                  - generic [ref=e454]: 排班管理
+                  - generic [ref=e455]: 查看与编辑排班表
+                - img [ref=e456]
+              - generic [ref=e458] [cursor=pointer]:
+                - img [ref=e460]
+                - generic [ref=e462]:
+                  - generic [ref=e463]: 审批请假
+                  - generic [ref=e464]: 处理员工请假申请
+                - img [ref=e465]
+              - generic [ref=e467] [cursor=pointer]:
+                - img [ref=e469]
+                - generic [ref=e471]:
+                  - generic [ref=e472]: 排班模板
+                  - generic [ref=e473]: 管理与复用排班模板
+                - img [ref=e474]
+              - generic [ref=e476] [cursor=pointer]:
+                - img [ref=e478]
+                - generic [ref=e481]:
+                  - generic [ref=e482]: 员工管理
+                  - generic [ref=e483]: 管理员工信息与角色
+                - img [ref=e484]
+              - generic [ref=e486] [cursor=pointer]:
+                - img [ref=e488]
+                - generic [ref=e490]:
+                  - generic [ref=e491]: 班次管理
+                  - generic [ref=e492]: 配置班次时间与规则
+                - img [ref=e493]
+          - generic [ref=e495]:
+            - generic [ref=e498]:
+              - generic [ref=e500]: 待处理事项
+              - generic [ref=e504]: 暂无待处理事项
+            - generic [ref=e507]:
+              - generic [ref=e509]: 最近动态
+              - generic [ref=e514]:
+                - generic [ref=e515]: 系统管理员排班已更新
+                - generic [ref=e517]: 📅 早班
+                - generic [ref=e518]: 1天前
+  - alert [ref=e519]:
+    - img [ref=e521]
+    - text: 登录成功
+  - dialog "👋 欢迎使用智能排班系统 1 / 17" [ref=e525]:
+    - generic [ref=e526]:
+      - generic [ref=e529]:
+        - generic [ref=e530]: 👋 欢迎使用智能排班系统
+        - generic [ref=e531]: 1 / 17
+      - generic [ref=e533]:
+        - generic [ref=e535]:
+          - progressbar [ref=e536]
+          - generic [ref=e538]: 6%
+        - generic [ref=e539]: 接下来将为您快速介绍系统的全部功能模块。每个页面都会自动跳转并高亮核心区域，最后返回仪表盘。点击"下一步"开始导览，或"跳过"随时结束。
+        - generic [ref=e540]:
+          - button "跳过" [active] [ref=e541] [cursor=pointer]
+          - button "下一步" [ref=e543] [cursor=pointer]
+      - button "Close" [ref=e544] [cursor=pointer]:
+        - img [ref=e545]

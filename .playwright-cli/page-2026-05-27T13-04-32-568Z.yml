@@ -1,0 +1,436 @@
+- generic [ref=e3]:
+  - complementary [ref=e4]:
+    - generic [ref=e5]:
+      - generic [ref=e6]:
+        - img [ref=e7]
+        - generic [ref=e9]: AI智能排班系统
+      - menu [ref=e11]:
+        - generic [ref=e12]:
+          - menuitem "仪表盘" [ref=e13] [cursor=pointer]
+          - menuitem "我的工作台" [ref=e14] [cursor=pointer]
+          - menuitem "排班管理" [ref=e15] [cursor=pointer]
+          - menuitem "员工管理" [ref=e16] [cursor=pointer]
+          - menuitem "部门管理" [ref=e17] [cursor=pointer]
+          - menuitem "班次管理" [ref=e18] [cursor=pointer]
+          - menuitem "AI助手" [ref=e19] [cursor=pointer]
+          - menuitem "请假管理" [ref=e20] [cursor=pointer]
+          - menuitem "假期余额" [ref=e21] [cursor=pointer]
+          - menuitem "换班管理" [ref=e22] [cursor=pointer]
+          - menuitem "排班模板" [ref=e23] [cursor=pointer]
+          - menuitem "报表中心" [ref=e24] [cursor=pointer]
+          - menuitem "工作量数据" [ref=e25] [cursor=pointer]
+          - menuitem "操作日志" [ref=e26] [cursor=pointer]
+          - menuitem "消息通知" [ref=e27] [cursor=pointer]
+          - menuitem "系统设置" [ref=e28] [cursor=pointer]
+          - menuitem "API接口指引" [ref=e29] [cursor=pointer]
+  - generic [ref=e30]:
+    - generic [ref=e31]:
+      - button [ref=e32] [cursor=pointer]:
+        - img [ref=e33]
+      - generic [ref=e35]:
+        - button [ref=e37] [cursor=pointer]:
+          - img [ref=e38]
+        - generic [ref=e40] [cursor=pointer]:
+          - generic [ref=e42]: 系
+          - generic [ref=e43]:
+            - generic [ref=e44]: 系统管理员
+            - generic [ref=e45]: 管理员
+    - main [ref=e46]:
+      - generic [ref=e48]:
+        - heading "系统设置" [level=2] [ref=e49]
+        - generic [ref=e50]:
+          - generic [ref=e51]:
+            - img [ref=e52]
+            - text: AI 配置
+          - generic [ref=e54]:
+            - generic [ref=e56]:
+              - generic [ref=e58]: AI模型配置
+              - img [ref=e63]
+            - generic [ref=e66]:
+              - generic [ref=e68]: AI高级参数
+              - generic [ref=e70]:
+                - generic [ref=e71]:
+                  - generic [ref=e73]: 温度(Temperature)
+                  - generic [ref=e78]:
+                    - slider [ref=e83] [cursor=pointer]
+                    - generic [ref=e84]: "0.7"
+                - generic [ref=e85]:
+                  - generic [ref=e87]: 最大Token数
+                  - generic [ref=e94]:
+                    - spinbutton "4096" [ref=e95]
+                    - generic [ref=e96]:
+                      - img [ref=e98] [cursor=pointer]
+                      - img [ref=e101] [cursor=pointer]
+                - generic [ref=e103]:
+                  - generic [ref=e105]: 系统提示词
+                  - textbox "可选，自定义AI排班助手的角色描述" [ref=e110]
+                - generic [ref=e111]:
+                  - generic [ref=e113]: 上下文轮数
+                  - generic [ref=e120]:
+                    - spinbutton "10" [ref=e121]
+                    - generic [ref=e122]:
+                      - img [ref=e124] [cursor=pointer]
+                      - img [ref=e127] [cursor=pointer]
+                - generic [ref=e129]:
+                  - generic [ref=e131]: 流式输出
+                  - switch [checked] [ref=e136] [cursor=pointer]
+                - button "保存高级设置" [ref=e143] [cursor=pointer]
+        - generic [ref=e144]:
+          - generic [ref=e145]:
+            - img [ref=e146]
+            - text: 排班设置
+          - generic [ref=e149]:
+            - generic [ref=e151]:
+              - generic [ref=e153]: 排班规则
+              - generic [ref=e155]:
+                - generic [ref=e156]:
+                  - generic [ref=e158]: 最大连续工作
+                  - generic [ref=e159]:
+                    - generic [ref=e165]:
+                      - spinbutton "最大连续工作" [ref=e166]
+                      - generic [ref=e167]:
+                        - img [ref=e169] [cursor=pointer]
+                        - img [ref=e172] [cursor=pointer]
+                    - generic [ref=e174]: 员工最多可连续工作的天数
+                - generic [ref=e175]:
+                  - generic [ref=e177]: 最少休息时间(h)
+                  - generic [ref=e178]:
+                    - generic [ref=e184]:
+                      - spinbutton "最少休息时间(h)" [ref=e185]
+                      - generic [ref=e186]:
+                        - img [ref=e188] [cursor=pointer]
+                        - img [ref=e191] [cursor=pointer]
+                    - generic [ref=e193]: 两班之间至少间隔的小时数
+                - generic [ref=e194]:
+                  - generic [ref=e196]: 每周最少休息
+                  - generic [ref=e197]:
+                    - generic [ref=e203]:
+                      - spinbutton "每周最少休息" [ref=e204]
+                      - generic [ref=e205]:
+                        - img [ref=e207] [cursor=pointer]
+                        - img [ref=e210] [cursor=pointer]
+                    - generic [ref=e212]: 每周至少休息的天数
+                - generic [ref=e213]:
+                  - generic [ref=e215]: 夜班后休息(h)
+                  - generic [ref=e216]:
+                    - generic [ref=e222]:
+                      - spinbutton "夜班后休息(h)" [ref=e223]
+                      - generic [ref=e224]:
+                        - img [ref=e226] [cursor=pointer]
+                        - img [ref=e229] [cursor=pointer]
+                    - generic [ref=e231]: 夜班后必须休息的小时数
+                - generic [ref=e232]:
+                  - generic [ref=e234]: 公平分配夜班
+                  - generic [ref=e235]:
+                    - switch "公平分配夜班" [ref=e239] [cursor=pointer]
+                    - generic [ref=e241]: 自动平衡员工夜班次数
+                - generic [ref=e242]:
+                  - generic [ref=e244]: 每班最少人数
+                  - generic [ref=e245]:
+                    - generic [ref=e251]:
+                      - spinbutton "每班最少人数" [ref=e252]
+                      - generic [ref=e253]:
+                        - img [ref=e255] [cursor=pointer]
+                        - img [ref=e258] [cursor=pointer]
+                    - generic [ref=e260]: 每个班次至少安排的人数，AI排班时会参考此值
+                - generic [ref=e261]:
+                  - generic [ref=e263]: 重叠时段上限
+                  - generic [ref=e264]:
+                    - generic [ref=e270]:
+                      - spinbutton "重叠时段上限" [ref=e271]
+                      - generic [ref=e272]:
+                        - img [ref=e274] [cursor=pointer]
+                        - img [ref=e277] [cursor=pointer]
+                    - generic [ref=e279]: 同一时段最多允许在岗人数，超出会提示人力冗余
+                - button "保存规则" [ref=e285] [cursor=pointer]:
+                  - img [ref=e286]
+                  - text: 保存规则
+            - generic [ref=e290]:
+              - generic [ref=e292]: 排班偏好
+              - generic [ref=e294]:
+                - generic [ref=e295]:
+                  - generic [ref=e297]: 默认视图
+                  - combobox [ref=e302] [cursor=pointer]:
+                    - generic "表格视图" [ref=e303]:
+                      - generic [ref=e304]:
+                        - textbox
+                        - generic [ref=e305]: 表格视图
+                      - img [ref=e308]
+                - generic [ref=e310]:
+                  - generic [ref=e312]: 每周起始日
+                  - combobox [ref=e317] [cursor=pointer]:
+                    - generic "周一" [ref=e318]:
+                      - generic [ref=e319]:
+                        - textbox
+                        - generic [ref=e320]: 周一
+                      - img [ref=e323]
+                - generic [ref=e325]:
+                  - generic [ref=e327]: 自动发布排班
+                  - switch [ref=e332] [cursor=pointer]
+                - generic [ref=e334]:
+                  - generic [ref=e336]: 排班冲突提醒
+                  - switch [checked] [ref=e341] [cursor=pointer]
+                - generic [ref=e343]:
+                  - generic [ref=e345]: 假期自动排休
+                  - switch [ref=e350] [cursor=pointer]
+                - button "保存偏好" [ref=e357] [cursor=pointer]
+        - generic [ref=e358]:
+          - generic [ref=e359]:
+            - img [ref=e360]
+            - text: 其他设置
+          - generic [ref=e362]:
+            - generic [ref=e364]:
+              - generic [ref=e366]: 通知设置
+              - generic [ref=e368]:
+                - generic [ref=e369]:
+                  - generic [ref=e371]: 排班发布通知
+                  - generic [ref=e372]:
+                    - switch [checked] [ref=e376] [cursor=pointer]
+                    - generic [ref=e378]: 排班方案发布后自动通知相关人员
+                - generic [ref=e379]:
+                  - generic [ref=e381]: 请假审批通知
+                  - generic [ref=e382]:
+                    - switch [checked] [ref=e386] [cursor=pointer]
+                    - generic [ref=e388]: 请假申请审批结果自动通知
+                - generic [ref=e389]:
+                  - generic [ref=e391]: 排班变更通知
+                  - generic [ref=e392]:
+                    - switch [checked] [ref=e396] [cursor=pointer]
+                    - generic [ref=e398]: 排班被修改时自动通知相关人员
+                - generic [ref=e399]:
+                  - generic [ref=e401]: 换班申请通知
+                  - generic [ref=e402]:
+                    - switch [checked] [ref=e406] [cursor=pointer]
+                    - generic [ref=e408]: 员工提交换班申请时通知管理员
+                - generic [ref=e409]:
+                  - generic [ref=e411]: 系统公告通知
+                  - generic [ref=e412]:
+                    - switch [checked] [ref=e416] [cursor=pointer]
+                    - generic [ref=e418]: 系统维护、更新等公告通知
+                - button "保存通知设置" [ref=e424] [cursor=pointer]:
+                  - img [ref=e425]
+                  - text: 保存通知设置
+            - generic [ref=e428]:
+              - generic [ref=e430]: 修改密码
+              - generic [ref=e432]:
+                - generic [ref=e433]:
+                  - generic [ref=e435]: 当前密码
+                  - generic [ref=e442]:
+                    - img [ref=e444]
+                    - textbox "当前密码" [ref=e447]:
+                      - /placeholder: 请输入当前密码
+                - generic [ref=e448]:
+                  - generic [ref=e450]: 新密码
+                  - generic [ref=e457]:
+                    - img [ref=e459]
+                    - textbox "新密码" [ref=e462]:
+                      - /placeholder: 请输入新密码
+                - button "修改密码" [ref=e468] [cursor=pointer]
+        - generic [ref=e469]:
+          - generic [ref=e470]:
+            - img [ref=e471]
+            - text: 登录页自定义 & 界面个性化
+          - generic [ref=e474]:
+            - generic [ref=e475]:
+              - generic [ref=e476]: 品牌信息
+              - generic [ref=e477]:
+                - generic [ref=e478]:
+                  - generic [ref=e479]: 系统名称
+                  - textbox "显示在登录页左侧标题" [ref=e480]: AI智能排班系统
+                - generic [ref=e481]:
+                  - generic [ref=e482]: 副标题
+                  - textbox "显示在标题下方" [ref=e483]: 智能排班 · 高效管理 · AI驱动
+            - generic [ref=e484]:
+              - generic [ref=e485]: 登录区文字
+              - generic [ref=e486]:
+                - generic [ref=e487]:
+                  - generic [ref=e488]: 欢迎语
+                  - textbox "如：欢迎回来" [ref=e489]: 欢迎回来
+                - generic [ref=e490]:
+                  - generic [ref=e491]: 欢迎副文字
+                  - textbox "如：请登录你的账号以继续" [ref=e492]: 请登录你的账号以继续
+                - generic [ref=e493]:
+                  - generic [ref=e494]: 底部提示
+                  - textbox "显示在登录按钮下方" [ref=e495]: "默认管理员账号: admin / admin123"
+            - generic [ref=e496]:
+              - generic [ref=e497]: 背景配色
+              - generic [ref=e498]:
+                - generic [ref=e499]:
+                  - generic [ref=e500]: 渐变色1
+                  - generic [ref=e501]:
+                    - textbox [ref=e502] [cursor=pointer]: "#0f172a"
+                    - textbox [ref=e503]: "#0f172a"
+                - generic [ref=e504]:
+                  - generic [ref=e505]: 渐变色2
+                  - generic [ref=e506]:
+                    - textbox [ref=e507] [cursor=pointer]: "#1e3a5f"
+                    - textbox [ref=e508]: "#1e3a5f"
+            - generic [ref=e510]:
+              - generic [ref=e511]: 背景样式
+              - generic [ref=e512]:
+                - generic [ref=e513]:
+                  - generic [ref=e514]: 封面类型
+                  - combobox [ref=e515] [cursor=pointer]:
+                    - generic "渐变背景" [ref=e516]:
+                      - generic [ref=e517]:
+                        - textbox
+                        - generic [ref=e518]: 渐变背景
+                      - img [ref=e521]
+                - generic [ref=e523]:
+                  - generic [ref=e524]: 动态背景
+                  - switch [checked] [ref=e525] [cursor=pointer]
+            - generic [ref=e527]:
+              - generic [ref=e528]: Logo 图片
+              - generic [ref=e530]:
+                - generic [ref=e531]: 系统 Logo
+                - generic [ref=e532]:
+                  - textbox "输入URL或上传Logo图片" [ref=e533]
+                  - button "上传" [ref=e534] [cursor=pointer]
+                - generic [ref=e535]: 支持 PNG/JPG/SVG/WebP 格式，建议正方形图片（≥64×64px），文件不超过 2MB
+            - generic [ref=e536]:
+              - generic [ref=e537]: 路由菜单顺序
+              - generic [ref=e539]:
+                - generic [ref=e540]: 可拖动或上下移动菜单项，保存后当前用户侧边栏菜单顺序将同步应用。
+                - generic [ref=e541]:
+                  - generic [ref=e542]: 仪表盘
+                  - generic [ref=e543]:
+                    - button [disabled] [ref=e544]:
+                      - img [ref=e545]
+                    - button [ref=e547] [cursor=pointer]:
+                      - img [ref=e548]
+                - generic [ref=e550]:
+                  - generic [ref=e551]: 我的工作台
+                  - generic [ref=e552]:
+                    - button [ref=e553] [cursor=pointer]:
+                      - img [ref=e554]
+                    - button [ref=e556] [cursor=pointer]:
+                      - img [ref=e557]
+                - generic [ref=e559]:
+                  - generic [ref=e560]: 排班管理
+                  - generic [ref=e561]:
+                    - button [ref=e562] [cursor=pointer]:
+                      - img [ref=e563]
+                    - button [ref=e565] [cursor=pointer]:
+                      - img [ref=e566]
+                - generic [ref=e568]:
+                  - generic [ref=e569]: 员工管理
+                  - generic [ref=e570]:
+                    - button [ref=e571] [cursor=pointer]:
+                      - img [ref=e572]
+                    - button [ref=e574] [cursor=pointer]:
+                      - img [ref=e575]
+                - generic [ref=e577]:
+                  - generic [ref=e578]: 部门管理
+                  - generic [ref=e579]:
+                    - button [ref=e580] [cursor=pointer]:
+                      - img [ref=e581]
+                    - button [ref=e583] [cursor=pointer]:
+                      - img [ref=e584]
+                - generic [ref=e586]:
+                  - generic [ref=e587]: 班次管理
+                  - generic [ref=e588]:
+                    - button [ref=e589] [cursor=pointer]:
+                      - img [ref=e590]
+                    - button [ref=e592] [cursor=pointer]:
+                      - img [ref=e593]
+                - generic [ref=e595]:
+                  - generic [ref=e596]: AI助手
+                  - generic [ref=e597]:
+                    - button [ref=e598] [cursor=pointer]:
+                      - img [ref=e599]
+                    - button [ref=e601] [cursor=pointer]:
+                      - img [ref=e602]
+                - generic [ref=e604]:
+                  - generic [ref=e605]: 请假管理
+                  - generic [ref=e606]:
+                    - button [ref=e607] [cursor=pointer]:
+                      - img [ref=e608]
+                    - button [ref=e610] [cursor=pointer]:
+                      - img [ref=e611]
+                - generic [ref=e613]:
+                  - generic [ref=e614]: 假期余额
+                  - generic [ref=e615]:
+                    - button [ref=e616] [cursor=pointer]:
+                      - img [ref=e617]
+                    - button [ref=e619] [cursor=pointer]:
+                      - img [ref=e620]
+                - generic [ref=e622]:
+                  - generic [ref=e623]: 换班管理
+                  - generic [ref=e624]:
+                    - button [ref=e625] [cursor=pointer]:
+                      - img [ref=e626]
+                    - button [ref=e628] [cursor=pointer]:
+                      - img [ref=e629]
+                - generic [ref=e631]:
+                  - generic [ref=e632]: 排班模板
+                  - generic [ref=e633]:
+                    - button [ref=e634] [cursor=pointer]:
+                      - img [ref=e635]
+                    - button [ref=e637] [cursor=pointer]:
+                      - img [ref=e638]
+                - generic [ref=e640]:
+                  - generic [ref=e641]: 报表中心
+                  - generic [ref=e642]:
+                    - button [ref=e643] [cursor=pointer]:
+                      - img [ref=e644]
+                    - button [ref=e646] [cursor=pointer]:
+                      - img [ref=e647]
+                - generic [ref=e649]:
+                  - generic [ref=e650]: 操作日志
+                  - generic [ref=e651]:
+                    - button [ref=e652] [cursor=pointer]:
+                      - img [ref=e653]
+                    - button [ref=e655] [cursor=pointer]:
+                      - img [ref=e656]
+                - generic [ref=e658]:
+                  - generic [ref=e659]: 消息通知
+                  - generic [ref=e660]:
+                    - button [ref=e661] [cursor=pointer]:
+                      - img [ref=e662]
+                    - button [ref=e664] [cursor=pointer]:
+                      - img [ref=e665]
+                - generic [ref=e667]:
+                  - generic [ref=e668]: 系统设置
+                  - generic [ref=e669]:
+                    - button [ref=e670] [cursor=pointer]:
+                      - img [ref=e671]
+                    - button [ref=e673] [cursor=pointer]:
+                      - img [ref=e674]
+                - generic [ref=e676]:
+                  - generic [ref=e677]: API接口指引
+                  - generic [ref=e678]:
+                    - button [ref=e679] [cursor=pointer]:
+                      - img [ref=e680]
+                    - button [disabled] [ref=e682]:
+                      - img [ref=e683]
+                - button "恢复默认菜单顺序" [ref=e685] [cursor=pointer]
+            - generic [ref=e686]:
+              - generic [ref=e687]: 界面个性化
+              - generic [ref=e688]:
+                - generic [ref=e689]:
+                  - generic [ref=e690]: 主题模式
+                  - combobox [ref=e691] [cursor=pointer]:
+                    - generic "浅色模式" [ref=e692]:
+                      - generic [ref=e693]:
+                        - textbox
+                        - generic [ref=e694]: 浅色模式
+                      - img [ref=e697]
+                - generic [ref=e699]:
+                  - generic [ref=e700]: 主题色
+                  - generic [ref=e701]:
+                    - textbox [ref=e702] [cursor=pointer]: "#0052d9"
+                    - textbox [ref=e703]: "#0052D9"
+                - generic [ref=e704]:
+                  - generic [ref=e705]: 字体大小
+                  - combobox [ref=e706] [cursor=pointer]:
+                    - generic "默认 (14px)" [ref=e707]:
+                      - generic [ref=e708]:
+                        - textbox
+                        - generic [ref=e709]: 默认 (14px)
+                      - img [ref=e712]
+                - generic [ref=e714]:
+                  - generic [ref=e715]: 紧凑侧边栏
+                  - switch [ref=e716] [cursor=pointer]
+            - generic [ref=e718]:
+              - button "恢复默认" [ref=e719] [cursor=pointer]
+              - button "保存并应用" [ref=e720] [cursor=pointer]

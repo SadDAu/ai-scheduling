@@ -1,0 +1,55 @@
+- generic [ref=e3]:
+  - complementary [ref=e4]:
+    - generic [ref=e5]:
+      - generic [ref=e6]:
+        - img [ref=e7]
+        - generic [ref=e9]: AI智能排班系统
+      - menu [ref=e11]:
+        - generic [ref=e12]:
+          - menuitem "仪表盘" [ref=e13] [cursor=pointer]
+          - menuitem "我的工作台" [ref=e14] [cursor=pointer]
+          - menuitem "排班管理" [ref=e15] [cursor=pointer]
+          - menuitem "员工管理" [ref=e16] [cursor=pointer]
+          - menuitem "部门管理" [ref=e17] [cursor=pointer]
+          - menuitem "班次管理" [ref=e18] [cursor=pointer]
+          - menuitem "AI助手" [ref=e19] [cursor=pointer]
+          - menuitem "请假管理" [ref=e20] [cursor=pointer]
+          - menuitem "假期余额" [ref=e21] [cursor=pointer]
+          - menuitem "换班管理" [ref=e22] [cursor=pointer]
+          - menuitem "排班模板" [ref=e23] [cursor=pointer]
+          - menuitem "报表中心" [ref=e24] [cursor=pointer]
+          - menuitem "工作量数据" [ref=e25] [cursor=pointer]
+          - menuitem "操作日志" [ref=e26] [cursor=pointer]
+          - menuitem "消息通知" [ref=e27] [cursor=pointer]
+          - menuitem "系统设置" [ref=e28] [cursor=pointer]
+          - menuitem "API接口指引" [ref=e29] [cursor=pointer]
+  - generic [ref=e30]:
+    - generic [ref=e31]:
+      - button [ref=e32] [cursor=pointer]:
+        - img [ref=e33]
+      - generic [ref=e35]:
+        - button [ref=e37] [cursor=pointer]:
+          - img [ref=e38]
+        - generic [ref=e40] [cursor=pointer]:
+          - generic [ref=e42]: 系
+          - generic [ref=e43]:
+            - generic [ref=e44]: 系统管理员
+            - generic [ref=e45]: 管理员
+    - main [ref=e46]:
+      - generic [ref=e48]:
+        - generic [ref=e49]:
+          - heading "部门管理" [level=2] [ref=e50]
+          - generic [ref=e51]:
+            - button "导出 Excel" [ref=e53] [cursor=pointer]:
+              - img [ref=e54]
+              - text: 导出 Excel
+            - button "下载模板" [ref=e57] [cursor=pointer]:
+              - img [ref=e58]
+              - text: 下载模板
+            - button "导入 Excel" [ref=e61] [cursor=pointer]:
+              - img [ref=e62]
+              - text: 导入 Excel
+            - button "添加部门" [ref=e65] [cursor=pointer]:
+              - img [ref=e66]
+              - text: 添加部门
+        - generic [ref=e70]: 暂无部门数据

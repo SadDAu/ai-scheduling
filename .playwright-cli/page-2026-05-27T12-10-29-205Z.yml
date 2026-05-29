@@ -1,0 +1,112 @@
+- generic [ref=e3]:
+  - complementary [ref=e4]:
+    - generic [ref=e5]:
+      - img [ref=e6]
+      - generic [ref=e9]: AI智能排班系统
+    - list [ref=e12]:
+      - listitem [ref=e13] [cursor=pointer]:
+        - img [ref=e14]
+        - generic [ref=e16]: 仪表盘
+      - listitem [ref=e17] [cursor=pointer]:
+        - img [ref=e18]
+        - generic [ref=e20]: 我的工作台
+      - listitem [ref=e21] [cursor=pointer]:
+        - img [ref=e22]
+        - generic [ref=e24]: 排班管理
+      - listitem [ref=e25] [cursor=pointer]:
+        - img [ref=e26]
+        - generic [ref=e28]: 员工管理
+      - listitem [ref=e29] [cursor=pointer]:
+        - img [ref=e30]
+        - generic [ref=e32]: 部门管理
+      - listitem [ref=e33] [cursor=pointer]:
+        - img [ref=e34]
+        - generic [ref=e36]: 班次管理
+      - listitem [ref=e37] [cursor=pointer]:
+        - img [ref=e38]
+        - generic [ref=e41]: AI助手
+      - listitem [ref=e42] [cursor=pointer]:
+        - img [ref=e43]
+        - generic [ref=e45]: 请假管理
+      - listitem [ref=e46] [cursor=pointer]:
+        - img [ref=e47]
+        - generic [ref=e49]: 假期余额
+      - listitem [ref=e50] [cursor=pointer]:
+        - img [ref=e51]
+        - generic [ref=e53]: 换班管理
+      - listitem [ref=e54] [cursor=pointer]:
+        - img [ref=e55]
+        - generic [ref=e57]: 排班模板
+      - listitem [ref=e58] [cursor=pointer]:
+        - img [ref=e59]
+        - generic [ref=e61]: 报表中心
+      - listitem [ref=e62] [cursor=pointer]:
+        - img [ref=e63]
+        - generic [ref=e65]: 操作日志
+      - listitem [ref=e66] [cursor=pointer]:
+        - img [ref=e67]
+        - generic [ref=e69]: 消息通知
+      - listitem [ref=e70] [cursor=pointer]:
+        - img [ref=e71]
+        - generic [ref=e73]: 系统设置
+      - listitem [ref=e74] [cursor=pointer]:
+        - img [ref=e75]
+        - generic [ref=e78]: API接口指引
+  - generic [ref=e79]:
+    - banner [ref=e80]:
+      - button [ref=e81] [cursor=pointer]:
+        - img [ref=e82]
+      - generic [ref=e84]:
+        - button [ref=e86] [cursor=pointer]:
+          - img [ref=e87]
+        - generic [ref=e89] [cursor=pointer]:
+          - generic [ref=e91]: 系
+          - generic [ref=e92]:
+            - generic [ref=e93]: 系统管理员
+            - generic [ref=e94]: 管理员
+    - main [ref=e95]:
+      - generic [ref=e97]:
+        - generic [ref=e98]:
+          - heading "换班管理" [level=2] [ref=e99]
+          - button "发起换班" [ref=e100] [cursor=pointer]:
+            - img [ref=e101]
+            - generic [ref=e103]: 发起换班
+        - generic [ref=e105]:
+          - generic [ref=e111]:
+            - generic [ref=e114] [cursor=pointer]: 全部
+            - generic [ref=e117] [cursor=pointer]: 待处理
+            - generic [ref=e120] [cursor=pointer]: 已通过
+            - generic [ref=e123] [cursor=pointer]: 已拒绝
+          - generic [ref=e124]:
+            - table [ref=e126]:
+              - rowgroup [ref=e136]:
+                - row "申请人 换班对象 日期 班次 原因 对方确认 状态 操作" [ref=e137]:
+                  - columnheader "申请人" [ref=e138]:
+                    - generic [ref=e139]: 申请人
+                  - columnheader "换班对象" [ref=e140]:
+                    - generic [ref=e141]: 换班对象
+                  - columnheader "日期" [ref=e142]:
+                    - generic [ref=e143]: 日期
+                  - columnheader "班次" [ref=e144]:
+                    - generic [ref=e145]: 班次
+                  - columnheader "原因" [ref=e146]:
+                    - generic [ref=e148]: 原因
+                  - columnheader "对方确认" [ref=e149]:
+                    - generic [ref=e150]: 对方确认
+                  - columnheader "状态" [ref=e151]:
+                    - generic [ref=e152]: 状态
+                  - columnheader "操作" [ref=e153]:
+                    - generic [ref=e154]: 操作
+              - rowgroup [ref=e155]:
+                - row "暂无数据" [ref=e156]:
+                  - cell "暂无数据" [ref=e157]:
+                    - generic [ref=e158]: 暂无数据
+            - generic [ref=e161]:
+              - generic [ref=e162]: 共 0 条数据
+              - generic [ref=e167]:
+                - textbox "请选择" [ref=e168]
+                - img [ref=e170]
+              - img [ref=e173]
+              - list [ref=e176]:
+                - listitem [ref=e177] [cursor=pointer]: "1"
+              - img [ref=e179]

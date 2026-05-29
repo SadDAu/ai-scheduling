@@ -1,0 +1,276 @@
+- generic [ref=e3]:
+  - complementary [ref=e4]:
+    - generic [ref=e5]:
+      - img [ref=e6]
+      - generic [ref=e9]: AI智能排班系统
+    - list [ref=e12]:
+      - listitem [ref=e13] [cursor=pointer]:
+        - img [ref=e14]
+        - generic [ref=e16]: 仪表盘
+      - listitem [ref=e17] [cursor=pointer]:
+        - img [ref=e18]
+        - generic [ref=e20]: 我的工作台
+      - listitem [ref=e21] [cursor=pointer]:
+        - img [ref=e22]
+        - generic [ref=e24]: 排班管理
+      - listitem [ref=e25] [cursor=pointer]:
+        - img [ref=e26]
+        - generic [ref=e28]: 员工管理
+      - listitem [ref=e29] [cursor=pointer]:
+        - img [ref=e30]
+        - generic [ref=e32]: 部门管理
+      - listitem [ref=e33] [cursor=pointer]:
+        - img [ref=e34]
+        - generic [ref=e36]: 班次管理
+      - listitem [ref=e37] [cursor=pointer]:
+        - img [ref=e38]
+        - generic [ref=e41]: AI助手
+      - listitem [ref=e42] [cursor=pointer]:
+        - img [ref=e43]
+        - generic [ref=e45]: 请假管理
+      - listitem [ref=e46] [cursor=pointer]:
+        - img [ref=e47]
+        - generic [ref=e49]: 假期余额
+      - listitem [ref=e50] [cursor=pointer]:
+        - img [ref=e51]
+        - generic [ref=e53]: 换班管理
+      - listitem [ref=e54] [cursor=pointer]:
+        - img [ref=e55]
+        - generic [ref=e57]: 排班模板
+      - listitem [ref=e58] [cursor=pointer]:
+        - img [ref=e59]
+        - generic [ref=e61]: 报表中心
+      - listitem [ref=e62] [cursor=pointer]:
+        - img [ref=e63]
+        - generic [ref=e65]: 操作日志
+      - listitem [ref=e66] [cursor=pointer]:
+        - img [ref=e67]
+        - generic [ref=e69]: 消息通知
+      - listitem [ref=e70] [cursor=pointer]:
+        - img [ref=e71]
+        - generic [ref=e73]: 系统设置
+      - listitem [ref=e74] [cursor=pointer]:
+        - img [ref=e75]
+        - generic [ref=e78]: API接口指引
+  - generic [ref=e79]:
+    - banner [ref=e80]:
+      - button [ref=e81] [cursor=pointer]:
+        - img [ref=e82]
+      - generic [ref=e84]:
+        - button [ref=e86] [cursor=pointer]:
+          - img [ref=e87]
+        - generic [ref=e89] [cursor=pointer]:
+          - generic [ref=e91]: 系
+          - generic [ref=e92]:
+            - generic [ref=e93]: 系统管理员
+            - generic [ref=e94]: 管理员
+    - main [ref=e95]:
+      - generic [ref=e97]:
+        - generic [ref=e98]:
+          - heading "排班管理" [level=2] [ref=e99]
+          - generic [ref=e100]:
+            - button "排班模板" [ref=e101] [cursor=pointer]:
+              - img [ref=e102]
+              - generic [ref=e104]: 排班模板
+            - button "管理班次" [ref=e105] [cursor=pointer]:
+              - img [ref=e106]
+              - generic [ref=e108]: 管理班次
+            - button "批量排班" [ref=e109] [cursor=pointer]:
+              - img [ref=e110]
+              - generic [ref=e112]: 批量排班
+            - generic [ref=e116]:
+              - textbox "请选择" [ref=e117]
+              - img [ref=e119]
+            - generic [ref=e121]:
+              - img [ref=e122]
+              - generic [ref=e124]: 导出排班
+            - button "导入排班文件" [ref=e125] [cursor=pointer]:
+              - img [ref=e126]
+              - generic [ref=e128]: 导入排班文件
+            - button "手动导入JSON" [ref=e129] [cursor=pointer]:
+              - img [ref=e130]
+              - generic [ref=e132]: 手动导入JSON
+            - button "发布排班" [ref=e133] [cursor=pointer]:
+              - img [ref=e134]
+              - generic [ref=e137]: 发布排班
+            - button "一键清空" [ref=e138] [cursor=pointer]:
+              - img [ref=e139]
+              - generic [ref=e141]: 一键清空
+            - button "添加排班" [ref=e142] [cursor=pointer]:
+              - img [ref=e143]
+              - generic [ref=e145]: 添加排班
+        - generic [ref=e148]:
+          - generic [ref=e152]:
+            - textbox "选择部门/分组" [ref=e153]
+            - img [ref=e155]
+          - generic [ref=e157]:
+            - generic [ref=e158] [cursor=pointer]:
+              - radio "表格" [checked]
+              - generic [ref=e159]: 表格
+            - generic [ref=e160] [cursor=pointer]:
+              - radio "月历"
+              - generic [ref=e161]: 月历
+          - generic [ref=e162]:
+            - button [ref=e163] [cursor=pointer]:
+              - img [ref=e164]
+            - generic [ref=e166]: 2026年5月
+            - button [ref=e167] [cursor=pointer]:
+              - img [ref=e168]
+            - button "今天" [ref=e170] [cursor=pointer]:
+              - generic [ref=e171]: 今天
+        - generic [ref=e173]:
+          - generic [ref=e174]: 当前月份暂无排班数据
+          - generic [ref=e175]:
+            - button "从模板创建" [ref=e176] [cursor=pointer]:
+              - img [ref=e177]
+              - generic [ref=e179]: 从模板创建
+            - button "使用AI生成" [ref=e180] [cursor=pointer]:
+              - generic [ref=e181]: 使用AI生成
+            - button "先创建班次" [ref=e182] [cursor=pointer]:
+              - img [ref=e183]
+              - generic [ref=e185]: 先创建班次
+        - generic [ref=e186]:
+          - table [ref=e187]:
+            - rowgroup [ref=e188]:
+              - row "员工 1 五 2 六 3 日 4 一 5 二 6 三 7 四 8 五 9 六 10 日 11 一 12 二 13 三 14 四 15 五 16 六 17 日 18 一 19 二 20 三 21 四 22 五 23 六 24 日 25 一 26 二 27 三 28 四 29 五 30 六 31 日" [ref=e189]:
+                - columnheader "员工" [ref=e190]
+                - columnheader "1 五" [ref=e191]:
+                  - generic [ref=e192]: "1"
+                  - generic [ref=e193]: 五
+                - columnheader "2 六" [ref=e194]:
+                  - generic [ref=e195]: "2"
+                  - generic [ref=e196]: 六
+                - columnheader "3 日" [ref=e197]:
+                  - generic [ref=e198]: "3"
+                  - generic [ref=e199]: 日
+                - columnheader "4 一" [ref=e200]:
+                  - generic [ref=e201]: "4"
+                  - generic [ref=e202]: 一
+                - columnheader "5 二" [ref=e203]:
+                  - generic [ref=e204]: "5"
+                  - generic [ref=e205]: 二
+                - columnheader "6 三" [ref=e206]:
+                  - generic [ref=e207]: "6"
+                  - generic [ref=e208]: 三
+                - columnheader "7 四" [ref=e209]:
+                  - generic [ref=e210]: "7"
+                  - generic [ref=e211]: 四
+                - columnheader "8 五" [ref=e212]:
+                  - generic [ref=e213]: "8"
+                  - generic [ref=e214]: 五
+                - columnheader "9 六" [ref=e215]:
+                  - generic [ref=e216]: "9"
+                  - generic [ref=e217]: 六
+                - columnheader "10 日" [ref=e218]:
+                  - generic [ref=e219]: "10"
+                  - generic [ref=e220]: 日
+                - columnheader "11 一" [ref=e221]:
+                  - generic [ref=e222]: "11"
+                  - generic [ref=e223]: 一
+                - columnheader "12 二" [ref=e224]:
+                  - generic [ref=e225]: "12"
+                  - generic [ref=e226]: 二
+                - columnheader "13 三" [ref=e227]:
+                  - generic [ref=e228]: "13"
+                  - generic [ref=e229]: 三
+                - columnheader "14 四" [ref=e230]:
+                  - generic [ref=e231]: "14"
+                  - generic [ref=e232]: 四
+                - columnheader "15 五" [ref=e233]:
+                  - generic [ref=e234]: "15"
+                  - generic [ref=e235]: 五
+                - columnheader "16 六" [ref=e236]:
+                  - generic [ref=e237]: "16"
+                  - generic [ref=e238]: 六
+                - columnheader "17 日" [ref=e239]:
+                  - generic [ref=e240]: "17"
+                  - generic [ref=e241]: 日
+                - columnheader "18 一" [ref=e242]:
+                  - generic [ref=e243]: "18"
+                  - generic [ref=e244]: 一
+                - columnheader "19 二" [ref=e245]:
+                  - generic [ref=e246]: "19"
+                  - generic [ref=e247]: 二
+                - columnheader "20 三" [ref=e248]:
+                  - generic [ref=e249]: "20"
+                  - generic [ref=e250]: 三
+                - columnheader "21 四" [ref=e251]:
+                  - generic [ref=e252]: "21"
+                  - generic [ref=e253]: 四
+                - columnheader "22 五" [ref=e254]:
+                  - generic [ref=e255]: "22"
+                  - generic [ref=e256]: 五
+                - columnheader "23 六" [ref=e257]:
+                  - generic [ref=e258]: "23"
+                  - generic [ref=e259]: 六
+                - columnheader "24 日" [ref=e260]:
+                  - generic [ref=e261]: "24"
+                  - generic [ref=e262]: 日
+                - columnheader "25 一" [ref=e263]:
+                  - generic [ref=e264]: "25"
+                  - generic [ref=e265]: 一
+                - columnheader "26 二" [ref=e266]:
+                  - generic [ref=e267]: "26"
+                  - generic [ref=e268]: 二
+                - columnheader "27 三" [ref=e269]:
+                  - generic [ref=e270]: "27"
+                  - generic [ref=e271]: 三
+                - columnheader "28 四" [ref=e272]:
+                  - generic [ref=e273]: "28"
+                  - generic [ref=e274]: 四
+                - columnheader "29 五" [ref=e275]:
+                  - generic [ref=e276]: "29"
+                  - generic [ref=e277]: 五
+                - columnheader "30 六" [ref=e278]:
+                  - generic [ref=e279]: "30"
+                  - generic [ref=e280]: 六
+                - columnheader "31 日" [ref=e281]:
+                  - generic [ref=e282]: "31"
+                  - generic [ref=e283]: 日
+            - rowgroup [ref=e284]:
+              - row "暂无员工数据" [ref=e285]:
+                - cell "暂无员工数据" [ref=e286]
+            - rowgroup [ref=e287]:
+              - row "📊 覆盖 - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -" [ref=e288]:
+                - cell "📊 覆盖" [ref=e289]
+                - cell "-" [ref=e290] [cursor=pointer]
+                - cell "-" [ref=e291] [cursor=pointer]
+                - cell "-" [ref=e292] [cursor=pointer]
+                - cell "-" [ref=e293] [cursor=pointer]
+                - cell "-" [ref=e294] [cursor=pointer]
+                - cell "-" [ref=e295] [cursor=pointer]
+                - cell "-" [ref=e296] [cursor=pointer]
+                - cell "-" [ref=e297] [cursor=pointer]
+                - cell "-" [ref=e298] [cursor=pointer]
+                - cell "-" [ref=e299] [cursor=pointer]
+                - cell "-" [ref=e300] [cursor=pointer]
+                - cell "-" [ref=e301] [cursor=pointer]
+                - cell "-" [ref=e302] [cursor=pointer]
+                - cell "-" [ref=e303] [cursor=pointer]
+                - cell "-" [ref=e304] [cursor=pointer]
+                - cell "-" [ref=e305] [cursor=pointer]
+                - cell "-" [ref=e306] [cursor=pointer]
+                - cell "-" [ref=e307] [cursor=pointer]
+                - cell "-" [ref=e308] [cursor=pointer]
+                - cell "-" [ref=e309] [cursor=pointer]
+                - cell "-" [ref=e310] [cursor=pointer]
+                - cell "-" [ref=e311] [cursor=pointer]
+                - cell "-" [ref=e312] [cursor=pointer]
+                - cell "-" [ref=e313] [cursor=pointer]
+                - cell "-" [ref=e314] [cursor=pointer]
+                - cell "-" [ref=e315] [cursor=pointer]
+                - cell "-" [ref=e316] [cursor=pointer]
+                - cell "-" [ref=e317] [cursor=pointer]
+                - cell "-" [ref=e318] [cursor=pointer]
+                - cell "-" [ref=e319] [cursor=pointer]
+                - cell "-" [ref=e320] [cursor=pointer]
+          - generic [ref=e321]:
+            - generic [ref=e322]: 休
+            - generic [ref=e323]: 当天未排班（休息）
+            - generic [ref=e324]: "|"
+            - generic [ref=e325]: "3"
+            - generic [ref=e326]: /2
+            - generic [ref=e327]: 在岗/休息人数
+            - generic [ref=e328]: "|"
+            - generic [ref=e329]: ●●
+            - generic [ref=e330]: 多班次重叠（橙色表示有时段重叠）

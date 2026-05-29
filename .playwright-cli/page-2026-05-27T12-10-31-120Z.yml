@@ -1,0 +1,105 @@
+- generic [ref=e3]:
+  - complementary [ref=e4]:
+    - generic [ref=e5]:
+      - img [ref=e6]
+      - generic [ref=e9]: AI智能排班系统
+    - list [ref=e12]:
+      - listitem [ref=e13] [cursor=pointer]:
+        - img [ref=e14]
+        - generic [ref=e16]: 仪表盘
+      - listitem [ref=e17] [cursor=pointer]:
+        - img [ref=e18]
+        - generic [ref=e20]: 我的工作台
+      - listitem [ref=e21] [cursor=pointer]:
+        - img [ref=e22]
+        - generic [ref=e24]: 排班管理
+      - listitem [ref=e25] [cursor=pointer]:
+        - img [ref=e26]
+        - generic [ref=e28]: 员工管理
+      - listitem [ref=e29] [cursor=pointer]:
+        - img [ref=e30]
+        - generic [ref=e32]: 部门管理
+      - listitem [ref=e33] [cursor=pointer]:
+        - img [ref=e34]
+        - generic [ref=e36]: 班次管理
+      - listitem [ref=e37] [cursor=pointer]:
+        - img [ref=e38]
+        - generic [ref=e41]: AI助手
+      - listitem [ref=e42] [cursor=pointer]:
+        - img [ref=e43]
+        - generic [ref=e45]: 请假管理
+      - listitem [ref=e46] [cursor=pointer]:
+        - img [ref=e47]
+        - generic [ref=e49]: 假期余额
+      - listitem [ref=e50] [cursor=pointer]:
+        - img [ref=e51]
+        - generic [ref=e53]: 换班管理
+      - listitem [ref=e54] [cursor=pointer]:
+        - img [ref=e55]
+        - generic [ref=e57]: 排班模板
+      - listitem [ref=e58] [cursor=pointer]:
+        - img [ref=e59]
+        - generic [ref=e61]: 报表中心
+      - listitem [ref=e62] [cursor=pointer]:
+        - img [ref=e63]
+        - generic [ref=e65]: 操作日志
+      - listitem [ref=e66] [cursor=pointer]:
+        - img [ref=e67]
+        - generic [ref=e69]: 消息通知
+      - listitem [ref=e70] [cursor=pointer]:
+        - img [ref=e71]
+        - generic [ref=e73]: 系统设置
+      - listitem [ref=e74] [cursor=pointer]:
+        - img [ref=e75]
+        - generic [ref=e78]: API接口指引
+  - generic [ref=e79]:
+    - banner [ref=e80]:
+      - button [ref=e81] [cursor=pointer]:
+        - img [ref=e82]
+      - generic [ref=e84]:
+        - button [ref=e86] [cursor=pointer]:
+          - img [ref=e87]
+        - generic [ref=e89] [cursor=pointer]:
+          - generic [ref=e91]: 系
+          - generic [ref=e92]:
+            - generic [ref=e93]: 系统管理员
+            - generic [ref=e94]: 管理员
+    - main [ref=e95]:
+      - generic [ref=e98]:
+        - generic [ref=e102]: 报表中心
+        - generic [ref=e103]:
+          - generic [ref=e104]:
+            - generic [ref=e109]:
+              - textbox "请选择" [ref=e110]
+              - img [ref=e112]
+            - generic [ref=e118]:
+              - textbox "请选择" [ref=e119]
+              - img [ref=e121]
+            - generic [ref=e127]:
+              - textbox "请选择" [ref=e128]
+              - img [ref=e130]
+          - generic [ref=e137]:
+            - generic [ref=e140] [cursor=pointer]: 综合概览
+            - generic [ref=e143] [cursor=pointer]: 工时统计
+            - generic [ref=e146] [cursor=pointer]: 部门负荷
+            - generic [ref=e149] [cursor=pointer]: 请假趋势
+            - generic [ref=e152] [cursor=pointer]: 排班覆盖率
+          - table [ref=e156]:
+            - rowgroup [ref=e164]:
+              - row "员工 部门 总班次 总工时(h) 夜班次数 周末班次" [ref=e165]:
+                - columnheader "员工" [ref=e166]:
+                  - generic [ref=e167]: 员工
+                - columnheader "部门" [ref=e168]:
+                  - generic [ref=e169]: 部门
+                - columnheader "总班次" [ref=e170]:
+                  - generic [ref=e171]: 总班次
+                - columnheader "总工时(h)" [ref=e172]:
+                  - generic [ref=e173]: 总工时(h)
+                - columnheader "夜班次数" [ref=e174]:
+                  - generic [ref=e175]: 夜班次数
+                - columnheader "周末班次" [ref=e176]:
+                  - generic [ref=e177]: 周末班次
+            - rowgroup [ref=e178]:
+              - row "暂无数据" [ref=e179]:
+                - cell "暂无数据" [ref=e180]:
+                  - generic [ref=e181]: 暂无数据

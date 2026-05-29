@@ -1,0 +1,3203 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --sidebar-width: 240px;
+  --bezier-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* === 护眼配色：页面底色微蓝灰、卡片纯白、侧边栏微暖 === */
+  --page-bg: #F2F4F8;
+  --sidebar-bg: #F8F9FB;
+
+  /* === TDesign → Arco CSS 变量映射（兼容 beta 版本使用的 --td-* 变量）=== */
+  /* 品牌色 */
+  --td-brand-color: rgb(var(--primary-6));
+  --td-brand-color-hover: rgb(var(--primary-5));
+  --td-brand-color-active: rgb(var(--primary-7));
+  --td-brand-color-1: #f2f3ff;
+  --td-brand-color-2: #d9e1ff;
+  --td-brand-color-3: #b5c7ff;
+  --td-brand-color-4: #8eabff;
+  --td-brand-color-5: #618dff;
+  --td-brand-color-6: #366ef4;
+  --td-brand-color-7: #0052d9;
+  --td-brand-color-8: #003cab;
+  --td-brand-color-9: #002a7c;
+  --td-brand-color-10: #001a57;
+  --td-brand-color-light: #f2f3ff;
+  /* 文字色 */
+  --td-text-color-primary: var(--color-text-1);
+  --td-text-color-secondary: var(--color-text-2);
+  --td-text-color-placeholder: var(--color-text-4);
+  --td-text-color-disabled: var(--color-text-4);
+  --td-text-color-anti: #fff;
+  /* 背景色 */
+  --td-bg-color-page: var(--color-bg-1);
+  --td-bg-color-container: var(--color-bg-2);
+  --td-bg-color-container-hover: var(--color-fill-2);
+  --td-bg-color-component: var(--color-fill-2);
+  --td-bg-color-component-disabled: var(--color-fill-4);
+  /* 边框 */
+  --td-component-stroke: var(--color-border-3);
+  --td-border-level-1-color: var(--color-border-3);
+  /* 滚动条 */
+  --td-scrollbar-color: var(--color-fill-3);
+  /* 语义色 */
+  --td-success-color: rgb(var(--success-6));
+  --td-warning-color: rgb(var(--warning-6));
+  --td-error-color: rgb(var(--danger-6));
+  --td-success-color-1: #e8f8f2;
+  --td-success-color-6: #00a870;
+  --td-warning-color-1: #fff1e9;
+  --td-warning-color-6: #ed7b2f;
+  --td-error-color-1: #ffece8;
+  --td-error-color-6: #e34d59;
+  /* 字体 */
+  --td-font-size-body-medium: 14px;
+  /* 组件尺寸 */
+  --td-comp-size-m: 32px;
+  /* 屏幕断点 */
+  --td-screen-xs: 320px;
+  --td-screen-sm: 768px;
+  --td-screen-md: 992px;
+  --td-screen-lg: 1200px;
+  --td-screen-xl: 1400px;
+  --td-screen-xxl: 1880px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+}
+
+/* Calendar Styles */
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 1px;
+  background: var(--color-border-2);
+  border: 1px solid var(--color-border-2);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.calendar-cell {
+  min-height: 90px; /* 更紧凑的日历单元格，提升信息密度 */
+  padding: 6px;
+  background: var(--color-bg-2);
+  transition: background 0.22s var(--bezier-ease);
+}
+
+.calendar-cell:hover {
+  background: var(--color-fill-2);
+}
+
+.calendar-cell.today {
+  box-shadow: inset 0 0 0 2px rgb(var(--primary-6));
+}
+
+.calendar-header-cell {
+  padding: 8px;
+  text-align: center;
+  font-weight: 600;
+  background: var(--color-bg-1);
+}
+
+/* Schedule Card */
+.schedule-item {
+  padding: 2px 6px;
+  margin: 1px 0;
+  border-radius: 3px;
+  font-size: 12px;
+  line-height: 1.6;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.schedule-item:hover {
+  opacity: 0.85;
+}
+
+/* Schedule Tags - 月历视图中的员工标签 */
+.schedule-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin-top: 2px;
+}
+
+.schedule-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-size: 11px;
+  line-height: 1.5;
+  color: #fff;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity 0.15s, transform 0.1s;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.schedule-tag:hover {
+  opacity: 0.85 !important;
+  transform: scale(1.05);
+}
+
+/* 卡片内容区宽度保护（不限制溢出，避免裁剪正常页面控件） */
+.arco-card__body {
+  max-width: 100%;
+}
+
+/* 页面过渡包裹层 — 自适应填满可用空间 */
+.page-animate {
+  max-width: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.page-animate > * {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* Schedule Table - 员工×日期表格视图 */
+.schedule-table-wrapper {
+  overflow-x: auto;
+  border: 1px solid var(--color-border-2);
+  border-radius: 6px;
+  max-width: 100%;
+}
+
+.schedule-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  table-layout: fixed;
+  min-width: 720px; /* 稍微缩小表格最小宽度，改善小屏显示 */
+}
+
+.schedule-table th,
+.schedule-table td {
+  border: 1px solid var(--color-border-2);
+  padding: 0;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.schedule-table thead th {
+  background: var(--color-bg-1);
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.schedule-table-name-col {
+  width: 80px;
+  min-width: 80px;
+  max-width: 80px;
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--color-bg-1);
+  font-weight: 500;
+}
+
+.schedule-table thead .schedule-table-name-col {
+  z-index: 3;
+}
+
+.schedule-table-name-text {
+  font-size: 12px;
+  line-height: 1.4;
+  display: block;
+  padding: 6px 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--color-text-1);
+}
+
+.schedule-table-date-col {
+  width: 56px;
+  min-width: 56px;
+  padding: 4px 0 !important;
+}
+
+.schedule-table-date-num {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--color-text-1);
+}
+
+.schedule-table-date-wd {
+  font-size: 10px;
+  line-height: 1.2;
+  color: var(--color-text-4);
+}
+
+.schedule-table-date-col.is-weekend .schedule-table-date-wd,
+.schedule-table-date-col.is-weekend .schedule-table-date-num {
+  color: rgb(var(--danger-6));
+}
+
+.schedule-table-date-col.is-today .schedule-table-date-num {
+  color: #fff;
+  background: rgb(var(--primary-6));
+  border-radius: 10px;
+  width: 20px;
+  height: 20px;
+  line-height: 20px;
+  display: inline-block;
+}
+
+.schedule-table-date-col.is-today .schedule-table-date-wd {
+  color: rgb(var(--primary-6));
+}
+
+.schedule-table-cell {
+  height: 48px; /* 增大行高以提升可点按目标和可读性 */
+  cursor: pointer;
+  transition: background 0.18s var(--bezier-ease);
+  background: var(--color-bg-2);
+}
+
+.schedule-table-cell:hover {
+  background: var(--color-fill-2);
+}
+
+.schedule-table-cell.is-weekend {
+  background: var(--color-bg-1);
+}
+
+.schedule-table-cell.is-today {
+  background: rgba(0, 82, 217, 0.04);
+}
+
+.schedule-table-cell.has-schedule {
+  cursor: default;
+}
+
+.schedule-table-cell-rest {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  font-size: 12px;
+  color: var(--color-text-4);
+  background: rgba(0, 82, 217, 0.04);
+  border-radius: 4px;
+  user-select: none;
+}
+
+.schedule-table-cell:not(.has-schedule):hover .schedule-table-cell-rest {
+  color: rgb(var(--primary-6));
+  font-weight: 600;
+  background: rgba(0, 82, 217, 0.08);
+}
+
+.schedule-table-legend {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--color-text-3);
+}
+
+.schedule-table-legend-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  background: rgba(0, 82, 217, 0.08);
+  color: rgb(var(--primary-6));
+  font-weight: 600;
+}
+
+.schedule-table-shifts {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 3px 2px;
+}
+
+.schedule-table-shift {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-size: 11px;
+  line-height: 1.5;
+  color: #fff;
+  cursor: pointer;
+  white-space: nowrap;
+  font-weight: 500;
+  transition: opacity 0.15s;
+  width: 100%;
+  max-width: 52px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.schedule-table-shift:hover {
+  opacity: 0.8;
+}
+
+.schedule-table-shift.is-locked {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.schedule-table-cell.drag-over {
+  background: var(--color-primary-light-1) !important;
+  outline: 2px dashed rgb(var(--primary-6));
+  outline-offset: -2px;
+}
+
+.schedule-table-empty {
+  text-align: center;
+  padding: 32px 0 !important;
+  color: var(--color-text-4);
+  font-size: 13px;
+  background: var(--color-bg-2);
+}
+
+/* AI Chat */
+.ai-message {
+  animation: fadeIn 0.36s var(--bezier-ease) both;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.chat-bubble-ai {
+  background: var(--color-bg-3);
+  border-radius: 12px 12px 12px 4px;
+}
+
+.chat-bubble-user {
+  background: rgb(var(--primary-6));
+  color: white;
+  border-radius: 12px 12px 4px 12px;
+}
+
+/* 限制聊天气泡最大宽度以改善阅读体验 */
+.chat-bubble-ai, .chat-bubble-user {
+  max-width: 75% !important;
+}
+
+/* ===== Button System — 主系统按钮优化 ===== */
+/* 基础按钮：统一椭圆角 + 字重 + 动画 + 聚焦环 */
+.arco-btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 4px 14px;
+  border-radius: 8px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  transition: all 0.18s var(--bezier-ease);
+  -webkit-font-smoothing: antialiased;
+}
+.arco-btn:focus-visible {
+  outline: 2px solid var(--primary-6, #0066CC);
+  outline-offset: 1px;
+  border-radius: 8px;
+}
+
+/* 实色按钮 (primary / danger / warning) — 微渐变 + 悬浮上浮 */
+.arco-btn-primary {
+  background: linear-gradient(135deg, var(--primary-6, #0066CC), var(--primary-7, #004C99));
+  border-color: transparent;
+  box-shadow: 0 1px 4px rgba(var(--primary-6-r, 0), var(--primary-6-g, 102), var(--primary-6-b, 204), 0.25);
+}
+.arco-btn-primary:hover {
+  background: linear-gradient(135deg, var(--primary-5, #3388D6), var(--primary-6, #0066CC));
+  box-shadow: 0 3px 10px rgba(var(--primary-6-r, 0), var(--primary-6-g, 102), var(--primary-6-b, 204), 0.35);
+  transform: translateY(-1px);
+}
+.arco-btn-primary:active {
+  transform: translateY(0) scale(0.97);
+}
+
+.arco-btn-status-danger.arco-btn-primary {
+  background: linear-gradient(135deg, #E34D59, #C0392B);
+  border-color: transparent;
+  box-shadow: 0 1px 4px rgba(227, 77, 89, 0.25);
+}
+.arco-btn-status-danger.arco-btn-primary:hover {
+  background: linear-gradient(135deg, #EF6C79, #E34D59);
+  box-shadow: 0 3px 10px rgba(227, 77, 89, 0.35);
+}
+
+.arco-btn-status-warning.arco-btn-primary {
+  background: linear-gradient(135deg, #F59E0B, #D97706);
+  border-color: transparent;
+  box-shadow: 0 1px 4px rgba(245, 158, 11, 0.25);
+}
+.arco-btn-status-warning.arco-btn-primary:hover {
+  background: linear-gradient(135deg, #F6AD1A, #F59E0B);
+  box-shadow: 0 3px 10px rgba(245, 158, 11, 0.35);
+}
+
+/* 描边按钮 (outline / secondary) — 细边框 + 底色淡入 */
+.arco-btn-outline {
+  border-color: var(--color-border-2, #D3D9E3);
+  background: transparent;
+  color: var(--color-text-2, #4C5A6B);
+}
+.arco-btn-outline:hover {
+  border-color: var(--primary-6, #0066CC);
+  color: var(--primary-6, #0066CC);
+  background: rgba(var(--primary-6-r, 0), var(--primary-6-g, 102), var(--primary-6-b, 204), 0.05);
+}
+
+/* 文字按钮 (text) — 悬浮浅底 */
+.arco-btn-text {
+  color: var(--color-text-2, #4C5A6B);
+}
+.arco-btn-text:hover {
+  background: var(--color-fill-2, #F0F2F5);
+  border-radius: 8px;
+}
+
+/* 卡片悬停更柔和的阴影 */
+.card-animate {
+  transition: transform 0.28s var(--bezier-ease), box-shadow 0.28s var(--bezier-ease);
+}
+.card-animate:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(16,24,40,0.08);
+}
+
+/* 日历中员工标签更具质感 */
+.schedule-tag {
+  box-shadow: 0 2px 6px rgba(2,6,23,0.08);
+  border: 1px solid rgba(255,255,255,0.06);
+  transition: transform 0.14s var(--bezier-ease), opacity 0.14s var(--bezier-ease);
+}
+
+/* AI Output Panel */
+.ai-output-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.ai-output-scroll::-webkit-scrollbar-thumb {
+  background: var(--td-scrollbar-color);
+  border-radius: 3px;
+}
+.ai-output-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@keyframes cursorBlink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+.ai-cursor-blink {
+  animation: cursorBlink 1s infinite;
+  color: rgb(var(--primary-6));
+  font-weight: bold;
+}
+
+.ai-chat-messages::-webkit-scrollbar {
+  width: 6px;
+}
+.ai-chat-messages::-webkit-scrollbar-thumb {
+  background: var(--td-scrollbar-color);
+  border-radius: 3px;
+}
+.ai-chat-messages::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Dashboard Cards */
+.stat-card {
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Dashboard - 入场动画 */
+@keyframes dashboardFadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dashboard-animate-in {
+  animation: dashboardFadeInUp 0.5s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+/* Dashboard - 头部 */
+.dashboard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Dashboard - 实时时钟 */
+.dashboard-clock {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 12px;
+  background: var(--color-bg-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.dashboard-clock-time {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-text-1);
+  letter-spacing: 0.5px;
+}
+
+.dashboard-clock-date {
+  font-size: 12px;
+  color: var(--color-text-3);
+  margin-left: 4px;
+}
+
+.clock-blink {
+  animation: clockBlink 1s step-end infinite;
+}
+
+@keyframes clockBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+/* Dashboard - 环形进度条 */
+.ring-progress-svg text {
+  font-family: inherit;
+}
+
+/* Dashboard - 班次分布 */
+.shift-distribution {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.shift-dist-bar {
+  display: flex;
+  height: 8px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--color-bg-3);
+}
+
+.shift-dist-segment {
+  height: 100%;
+  min-width: 4px;
+  transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+
+.shift-dist-segment:hover {
+  opacity: 0.85;
+  filter: brightness(1.1);
+}
+
+.shift-dist-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.shift-dist-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--color-text-3);
+}
+
+.shift-dist-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.shift-dist-label {
+  margin-right: 2px;
+}
+
+.shift-dist-count {
+  font-weight: 600;
+  color: var(--color-text-1);
+}
+
+/* Dashboard - 排班圆点脉冲 */
+.schedule-dot {
+  transition: transform 0.2s;
+}
+
+.schedule-dot:hover {
+  transform: scale(1.5);
+}
+
+/* Dashboard - 告警卡片 */
+.alert-card {
+  transition: transform 0.2s, box-shadow 0.2s;
+  border-width: 1px;
+  border-style: solid;
+}
+
+.alert-card-warning {
+  background: #FFF7E6 !important;
+  border-color: #FFE4BA !important;
+}
+
+.alert-card-danger {
+  background: #FFECEC !important;
+  border-color: #FFD4D4 !important;
+}
+
+.alert-card-info {
+  background: #E8F4FF !important;
+  border-color: #BAD9FF !important;
+}
+
+.alert-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* Dashboard - P2 功能概览卡片 */
+.dashboard-chart-panel {
+  display: flex;
+  gap: 32px;
+  align-items: stretch;
+  min-height: 140px;
+}
+
+.dashboard-chart-rings {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.dashboard-chart-bars {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  justify-content: center;
+}
+
+.dashboard-chart-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dashboard-chart-bar-label {
+  font-size: 12px;
+  color: var(--color-text-3);
+  min-width: 56px;
+  text-align: right;
+}
+
+.dashboard-chart-bar-track {
+  flex: 1;
+  height: 18px;
+  background: var(--color-bg-3);
+  border-radius: 9px;
+  overflow: hidden;
+}
+
+.dashboard-chart-bar-fill {
+  height: 100%;
+  border-radius: 9px;
+  width: 0;
+  transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dashboard-bar-animate {
+  animation: barGrow 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes barGrow {
+  from { width: 0 !important; }
+}
+
+.dashboard-chart-bar-value {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-1);
+  min-width: 36px;
+}
+
+@media (max-width: 768px) {
+  .dashboard-chart-panel {
+    flex-direction: column;
+    gap: 16px;
+  }
+  .dashboard-chart-rings {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+}
+
+/* 图片上传预览 */
+.login-config-image-preview {
+  margin-top: 8px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--color-border-2);
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-bg-3);
+}
+
+.login-config-image-preview img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+/* Dashboard - 布局排序面板 */
+.dashboard-layout-panel {
+  background: var(--color-bg-2);
+  border: 1px solid var(--color-border-2);
+  border-radius: 12px;
+  padding: 16px;
+  animation: dashboardFadeInUp 0.3s ease both;
+}
+
+.dashboard-layout-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.dashboard-layout-panel-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-1);
+}
+
+.dashboard-layout-panel-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dashboard-layout-panel-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.dashboard-layout-panel-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--color-bg-1);
+  transition: background 0.15s;
+}
+
+.dashboard-layout-panel-item:hover {
+  background: var(--color-fill-3);
+}
+
+.dashboard-layout-panel-item-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-1);
+}
+
+.dashboard-layout-panel-item-btns {
+  display: flex;
+  gap: 2px;
+}
+
+/* Dashboard - 头部操作区 */
+.dashboard-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Dashboard - 登录页配置面板 */
+.login-config-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 4px;
+}
+
+.login-config-section {
+  background: var(--color-bg-1);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+
+.login-config-section-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-1);
+  margin-bottom: 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--color-border-2);
+}
+
+.login-config-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.login-config-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.login-config-field > label {
+  font-size: 12px;
+  color: var(--color-text-3);
+  width: 72px;
+  flex-shrink: 0;
+  text-align: right;
+}
+
+.login-config-field > .arco-input,
+.login-config-field > .arco-textarea-wrapper {
+  flex: 1;
+}
+
+.login-config-color-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+}
+
+.login-config-preview-bar {
+  height: 24px;
+  border-radius: 6px;
+  margin-top: 10px;
+  border: 1px solid var(--color-border-2);
+}
+
+/* Dashboard - 快捷操作网格 */
+.quick-actions-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+@media (max-width: 900px) {
+  .quick-actions-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 500px) {
+  .quick-actions-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.quick-action-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--color-bg-2);
+  border: 1px solid var(--color-border-2);
+  cursor: pointer;
+  transition: all 0.2s;
+  user-select: none;
+}
+
+.quick-action-card:hover {
+  background: var(--color-fill-2);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.quick-action-card:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.quick-action-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.quick-action-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.quick-action-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-1);
+  line-height: 1.4;
+}
+
+.quick-action-desc {
+  font-size: 12px;
+  color: var(--color-text-4);
+  line-height: 1.4;
+  margin-top: 2px;
+}
+
+/* ===== Login Page ===== */
+.login-page {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 50%, #0f172a 100%);
+}
+
+/* 自定义背景图模式：桌面端固定、移动端滚动 */
+.login-bg-image {
+  background-attachment: fixed;
+}
+
+/* 浮动粒子 */
+.login-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.login-particle {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.6);
+  animation: loginParticleFloat linear infinite;
+}
+
+@keyframes loginParticleFloat {
+  0% {
+    transform: translateY(0) translateX(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100vh) translateX(40px);
+    opacity: 0;
+  }
+}
+
+/* 左侧品牌区 */
+.login-brand {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 48px;
+  position: relative;
+  z-index: 1;
+  color: #fff;
+}
+
+.login-brand-content {
+  max-width: 440px;
+  width: 100%;
+}
+
+.login-brand-clock {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+}
+
+.login-clock {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(8px);
+  font-variant-numeric: tabular-nums;
+}
+
+.login-clock-time {
+  font-size: 18px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.95);
+  letter-spacing: 0.5px;
+}
+
+.login-clock-date {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.5);
+  margin-left: 4px;
+}
+
+/* 品牌信息 */
+.login-brand-info {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.login-brand-logo {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(8px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  color: #8B5CF6;
+  overflow: hidden;
+}
+
+.login-brand-logo-image {
+  background: rgba(255, 255, 255, 0.15);
+  padding: 6px;
+}
+
+.login-brand-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+.login-brand-title {
+  font-size: 32px;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 8px;
+  letter-spacing: 1px;
+}
+
+.login-brand-subtitle {
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.5);
+  letter-spacing: 2px;
+}
+
+/* 特性卡片 */
+.login-features {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.login-feature-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: background 0.2s, transform 0.2s;
+}
+
+.login-feature-card:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateX(4px);
+}
+
+.login-feature-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.login-feature-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.login-feature-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.4;
+}
+
+.login-feature-desc {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.45);
+  line-height: 1.4;
+  margin-top: 2px;
+}
+
+/* 右侧登录区 */
+.login-form-section {
+  width: 480px;
+  min-width: 380px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px;
+  background: var(--td-bg-color-container, #fff);
+  position: relative;
+  z-index: 1;
+}
+
+.login-form-wrapper {
+  width: 100%;
+  max-width: 380px;
+}
+
+.login-form-header {
+  margin-bottom: 32px;
+}
+
+.login-form-title {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--td-text-color-primary, #1a1a1a);
+  margin-bottom: 8px;
+}
+
+.login-form-subtitle {
+  font-size: 14px;
+  color: var(--td-text-color-placeholder, #999);
+}
+
+.login-form-body {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.login-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.login-input-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--td-text-color-primary, #1a1a1a);
+}
+
+.login-input {
+  border-radius: 10px;
+}
+
+.login-form-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.login-submit-btn {
+  height: 44px;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+.login-form-footer {
+  margin-top: 24px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--td-text-color-placeholder, #bbb);
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--td-bg-color-page, #f5f5f5);
+}
+
+/* 登录页入场动画 */
+.login-animate-in {
+  animation: dashboardFadeInUp 0.6s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+/* 响应式 */
+@media (max-width: 900px) {
+  .login-page {
+    flex-direction: column;
+  }
+
+  .login-bg-image {
+    background-attachment: scroll;
+  }
+
+  .login-brand {
+    flex: none;
+    padding: 40px 24px 32px;
+    min-height: auto;
+  }
+
+  .login-brand-content {
+    max-width: 100%;
+  }
+
+  .login-brand-title {
+    font-size: 24px;
+  }
+
+  .login-features {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .login-feature-card {
+    flex: 1 1 calc(50% - 4px);
+    min-width: 200px;
+    padding: 10px 14px;
+  }
+
+  .login-brand-clock {
+    position: static;
+    margin-bottom: 16px;
+  }
+
+  .login-form-section {
+    width: 100%;
+    min-width: unset;
+    padding: 24px;
+    flex: 1;
+  }
+}
+
+@media (max-width: 500px) {
+  .login-feature-card {
+    flex: 1 1 100%;
+  }
+}
+
+/* ===== Global Page Animations ===== */
+
+/* 页面入场动画 */
+@keyframes pageFadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 页面容器统一入场 */
+.page-animate {
+  animation: pageFadeIn 0.35s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+/* 交错子元素入场 */
+@keyframes staggerItem {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.stagger-item {
+  opacity: 0;
+  animation: staggerItem 0.3s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+/* Card 交互增强 */
+.arco-card {
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.arco-card:hover {
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+}
+
+/* Card 入场动画 */
+.card-animate {
+  opacity: 0;
+  animation: pageFadeIn 0.4s var(--bezier-ease) both;
+}
+
+/* 表格行悬浮增强 */
+.arco-table__row {
+  transition: background 0.2s ease;
+}
+
+.arco-table__row:hover {
+  background: var(--color-fill-2) !important;
+}
+
+/* 按钮点击反馈（非 primary 按钮通用缩放） */
+.arco-btn:active {
+  transform: scale(0.96) !important;
+}
+
+/* Tag 微动画 */
+.arco-tag {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.arco-tag:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+/* Dialog 入场动画 */
+.arco-modal {
+  animation: dialogSlideIn 0.28s var(--bezier-ease) both;
+}
+
+@keyframes dialogSlideIn {
+  from { opacity: 0; transform: scale(0.92) translateY(8px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* 遮罩层淡入 */
+.arco-modal__mask {
+  animation: maskFadeIn 0.2s ease both;
+}
+
+@keyframes maskFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* 页面标题区域入场 */
+.page-header-animate {
+  animation: pageFadeIn 0.3s var(--bezier-ease) both;
+}
+
+/* Input 悬停 + 聚焦增强 */
+.arco-input,
+.arco-textarea-wrapper,
+.arco-select .arco-input,
+.arco-picker .arco-input {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+}
+
+.arco-input:hover:not(.arco-input-disabled),
+.arco-textarea-wrapper:hover:not(.arco-textarea-disabled),
+.arco-select:hover:not(.arco-select-disabled) .arco-input,
+.arco-picker:hover:not(.arco-picker-disabled) .arco-input {
+  border-color: var(--color-border-3);
+}
+
+.arco-input:focus-within,
+.arco-textarea-wrapper:focus-within,
+.arco-select:focus-within .arco-input,
+.arco-picker:focus-within .arco-input {
+  box-shadow: 0 0 0 2px rgba(0, 82, 217, 0.1);
+}
+
+/* Checkbox / Radio 悬停微放大 */
+.arco-checkbox:hover .arco-checkbox-icon-hover,
+.arco-radio:hover .arco-radio-icon-hover {
+  transform: scale(1.08);
+  transition: transform 0.15s ease;
+}
+
+/* Switch 悬停微阴影 */
+.arco-switch {
+  transition: box-shadow 0.2s ease, transform 0.15s ease;
+}
+.arco-switch:hover:not(.arco-switch-disabled) {
+  box-shadow: 0 0 0 2px rgba(0, 82, 217, 0.12);
+}
+
+/* Pagination 悬停上浮 */
+.arco-pagination .arco-pagination-item {
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+.arco-pagination .arco-pagination-item:hover:not(.arco-pagination-item-active) {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+/* Dropdown/Menu 子项悬停微平移 */
+.arco-dropdown-menu .arco-dropdown-menu-item,
+.arco-menu:not(.sidebar-menu) .arco-menu__item {
+  transition: background 0.15s ease, transform 0.15s ease, padding-left 0.15s ease;
+}
+.arco-dropdown-menu .arco-dropdown-menu-item:hover,
+.arco-menu:not(.sidebar-menu) .arco-menu__item:hover {
+  transform: translateX(2px);
+}
+
+/* Table 排序列表头悬停 */
+.arco-table__cell.arco-table__cell--sort:hover {
+  cursor: pointer;
+  background: var(--color-fill-2);
+  transition: background 0.15s ease;
+}
+
+/* Breadcrumb 链接悬停 */
+.arco-breadcrumb .arco-breadcrumb-item__inner:hover {
+  color: rgb(var(--primary-6));
+  transition: color 0.15s ease;
+}
+
+/* 独立图标按钮悬停旋转/缩放 */
+button.arco-btn-icon-only .arco-icon,
+.arco-btn-icon-only .arco-icon {
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+button.arco-btn-icon-only:hover .arco-icon {
+  transform: scale(1.18) rotate(8deg);
+}
+/* 关闭按钮不旋转（旋转太奇怪） */
+button.arco-btn-icon-only .arco-icon-close:hover,
+.arco-modal__close:hover .arco-icon {
+  transform: scale(1.15);
+}
+
+/* Steps 步骤项悬停 */
+.arco-steps .arco-steps-item:hover .arco-steps-item__title {
+  color: rgb(var(--primary-6));
+  transition: color 0.15s ease;
+}
+
+/* Tabs 切换动画 */
+.arco-tabs__content {
+  animation: tabContentFade 0.25s ease both;
+}
+
+@keyframes tabContentFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Tree 节点悬浮 */
+.arco-tree__item:hover {
+  background: var(--color-fill-2);
+  transition: background 0.15s ease;
+}
+
+/* 侧边栏菜单项增强 — 紧凑尺寸 */
+.sidebar-menu {
+  background: transparent !important;
+}
+.sidebar-menu .arco-menu__item {
+  border-radius: 6px;
+  margin: 1px 8px;
+  height: 34px;
+  line-height: 34px;
+  font-size: 13px;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.sidebar-menu .arco-menu__item .arco-icon {
+  font-size: 16px;
+}
+/* 缩小 menu item 内部文字 */
+.sidebar-menu .arco-menu-item-inner {
+  font-size: 13px;
+}
+
+.sidebar-menu .arco-menu__item:hover {
+  transform: translateX(2px);
+}
+
+.sidebar-menu .arco-menu-selected .arco-menu__item {
+  font-weight: 600;
+}
+
+/* ===== 折叠模式 — 仅显示图标 ⚠️ 核心 ===== */
+/* Arco 原生的折叠策略：icon { margin-right: 100vw } 将文字推出可视区 */
+/* 增加备用保护：font-size:0 强制隐藏文字，仅图标显式恢复尺寸 */
+
+.sidebar-menu.arco-menu-collapse {
+  /* 不固定 Arco 默认 48px，跟随 Sider collapsedWidth=64 */
+  width: auto !important;
+}
+.sidebar-menu.arco-menu-collapse .arco-menu__item {
+  margin: 1px auto;
+  height: 40px;
+  line-height: 40px;
+  width: 40px;
+  padding: 0 !important;
+  justify-content: center;
+  overflow: hidden;
+  /* ↓ 备用：如果 Arco 100vw trick 不生效，font-size:0 确保文字不可见 */
+  font-size: 0;
+}
+.sidebar-menu.arco-menu-collapse .arco-menu__item .arco-icon {
+  /* 恢复图标可见尺寸，同时归零 margin 让图标居中 */
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.sidebar-menu.arco-menu-collapse .arco-menu__item:hover {
+  transform: none;
+}
+
+/* 侧边栏折叠过渡 */
+.main-aside-transition {
+  transition: width 0.2s ease, min-width 0.2s ease, max-width 0.2s ease, flex 0.2s ease !important;
+}
+
+/* ===== Dashboard - Weekly Heatmap ===== */
+.weekly-heatmap {
+  overflow-x: auto;
+}
+
+.heatmap-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 4px;
+  table-layout: fixed;
+}
+
+.heatmap-corner {
+  width: 70px;
+  min-width: 70px;
+}
+
+.heatmap-day-header {
+  text-align: center;
+  padding: 4px 2px;
+  font-weight: 500;
+  font-size: 12px;
+  color: var(--color-text-3);
+}
+
+.heatmap-day-header.is-today .heatmap-day-num {
+  background: rgb(var(--primary-6));
+  color: #fff;
+  border-radius: 10px;
+  width: 22px;
+  height: 22px;
+  line-height: 22px;
+  display: inline-block;
+}
+
+.heatmap-day-num {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-1);
+  line-height: 1.3;
+}
+
+.heatmap-day-wd {
+  display: block;
+  font-size: 10px;
+  color: var(--color-text-4);
+  line-height: 1.3;
+}
+
+.heatmap-shift-label {
+  padding: 6px 8px 6px 0;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-text-3);
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.heatmap-shift-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.heatmap-cell {
+  text-align: center;
+  vertical-align: middle;
+  padding: 0;
+  height: 36px;
+  border-radius: 6px;
+  cursor: default;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  position: relative;
+}
+
+.heatmap-cell:hover {
+  transform: scale(1.08);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  z-index: 1;
+}
+
+.heatmap-cell-value {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-1);
+}
+
+/* ===== Dashboard - Dept Radar ===== */
+.dept-radar-wrapper {
+  display: flex;
+  justify-content: center;
+  padding: 8px 0;
+}
+
+.dept-radar-svg {
+  width: 100%;
+  max-width: 240px;
+  height: auto;
+}
+
+.dept-radar-svg text {
+  font-family: inherit;
+}
+
+.radar-data-path {
+  animation: radarPathIn 0.8s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+@keyframes radarPathIn {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+    transform-origin: center;
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+    transform-origin: center;
+  }
+}
+
+.radar-data-dot {
+  animation: radarDotIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  transition: r 0.15s ease;
+}
+
+.radar-data-dot:hover {
+  r: 5;
+}
+
+/* ===== Dashboard - Activity Feed ===== */
+.activity-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  position: relative;
+  padding-left: 20px;
+}
+
+.activity-feed::before {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 8px;
+  bottom: 8px;
+  width: 1px;
+  background: var(--color-border-2);
+}
+
+.activity-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 0;
+  position: relative;
+}
+
+.activity-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  position: absolute;
+  left: -20px;
+  top: 14px;
+  border: 2px solid var(--color-bg-2);
+  z-index: 1;
+  flex-shrink: 0;
+}
+
+.activity-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.activity-header {
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.activity-user {
+  font-weight: 600;
+  color: var(--color-text-1);
+}
+
+.activity-action {
+  color: var(--color-text-3);
+  margin-left: 4px;
+}
+
+.activity-detail {
+  margin-top: 4px;
+}
+
+.activity-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.activity-time {
+  font-size: 11px;
+  color: var(--color-text-4);
+  margin-top: 4px;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--td-scrollbar-color);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ===== Empty State ===== */
+.empty-state-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 64px 24px;
+  text-align: center;
+  animation: pageFadeIn 0.4s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.empty-state-icon {
+  margin-bottom: 16px;
+  opacity: 0.85;
+  animation: emptyIconIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes emptyIconIn {
+  from { opacity: 0; transform: scale(0.8); }
+  to { opacity: 0.85; transform: scale(1); }
+}
+
+.empty-state-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-text-3);
+  margin-bottom: 8px;
+}
+
+.empty-state-desc {
+  font-size: 13px;
+  color: var(--color-text-4);
+  max-width: 320px;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.empty-state-action {
+  display: flex;
+  gap: 8px;
+}
+
+/* ===== Number Counter Animation ===== */
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.stat-number {
+  display: inline-block;
+  animation: countUp 0.5s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+/* ===== Loading Skeleton ===== */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, var(--color-bg-3) 25%, var(--color-fill-3) 50%, var(--color-bg-3) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+.skeleton-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+  align-items: center;
+}
+
+.skeleton-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+}
+
+.skeleton-line {
+  flex: 1;
+  height: 14px;
+  border-radius: 7px;
+}
+
+.skeleton-line-sm {
+  width: 60%;
+  height: 12px;
+  border-radius: 6px;
+}
+
+.skeleton-line-lg {
+  height: 20px;
+  border-radius: 10px;
+}
+
+/* ===== Touch-friendly: >= 44px tap area on mobile ===== */
+@media (max-width: 768px) {
+  .arco-btn:not(.arco-btn-size-small) {
+    min-height: 40px;
+    padding: 6px 16px;
+  }
+  .arco-menu__item {
+    min-height: 44px;
+    line-height: 44px;
+  }
+}
+
+/* Print */
+@media print {
+  .no-print { display: none !important; }
+}
+
+/* ===== 24h Coverage Chart ===== */
+.hourly-coverage-chart {
+  padding: 8px 0;
+}
+
+.coverage-svg {
+  width: 100%;
+  height: auto;
+  max-height: 200px;
+}
+
+.coverage-area-animate {
+  animation: coverageAreaIn 1.2s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+@keyframes coverageAreaIn {
+  from { opacity: 0; transform: scaleY(0); transform-origin: bottom; }
+  to { opacity: 1; transform: scaleY(1); }
+}
+
+.coverage-line-animate {
+  stroke-dasharray: 1200;
+  stroke-dashoffset: 1200;
+  animation: coverageLineIn 1.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes coverageLineIn {
+  to { stroke-dashoffset: 0; }
+}
+
+.coverage-dot-animate {
+  opacity: 0;
+  animation: dotFadeIn 0.4s ease forwards;
+}
+
+@keyframes dotFadeIn {
+  from { opacity: 0; transform: scale(0); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.coverage-pulse {
+  animation: coveragePulse 2s ease-in-out infinite;
+}
+
+@keyframes coveragePulse {
+  0%, 100% { opacity: 0.4; r: 8; }
+  50% { opacity: 0; r: 11; }
+}
+
+.coverage-legend {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 40px;
+  font-size: 12px;
+  color: var(--color-text-3);
+}
+
+.coverage-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.coverage-legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+/* ===== Weekly Line Chart ===== */
+.weekly-line-chart {
+  padding: 8px 0;
+}
+
+.weekly-line-svg {
+  width: 100%;
+  height: auto;
+  max-height: 160px;
+}
+
+.weekly-area-animate {
+  animation: weeklyAreaIn 1s cubic-bezier(0.4, 0, 0.2, 1) both;
+  animation-delay: 0.3s;
+}
+
+@keyframes weeklyAreaIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.weekly-line-animate {
+  stroke-dasharray: 800;
+  stroke-dashoffset: 800;
+  animation: weeklyLineIn 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  animation-delay: 0.2s;
+}
+
+@keyframes weeklyLineIn {
+  to { stroke-dashoffset: 0; }
+}
+
+.weekly-dot-animate {
+  opacity: 0;
+  animation: dotFadeIn 0.4s ease forwards;
+}
+
+/* ===== 动态持续效果 — 仪表盘图表 ===== */
+
+/* --- 柱状图：流动光效 --- */
+.dashboard-chart-bar-fill {
+  position: relative;
+  overflow: hidden;
+}
+.dashboard-chart-bar-fill::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255,255,255,0.12) 40%,
+    rgba(255,255,255,0.22) 50%,
+    rgba(255,255,255,0.12) 60%,
+    transparent 100%
+  );
+  animation: barShimmer 5s ease-in-out infinite;
+}
+.dashboard-chart-bar-fill:nth-child(1)::after { animation-delay: 0s; }
+@keyframes barShimmer {
+  0% { transform: translateX(-100%); }
+  30% { transform: translateX(-100%); }
+  70% { transform: translateX(100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* --- 环形进度：呼吸光环 --- */
+.ring-progress-svg circle:nth-child(2) {
+  animation: ringBreathe 3s ease-in-out infinite;
+}
+@keyframes ringBreathe {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.82; }
+}
+
+/* --- 热力图：今日列高亮脉冲 --- */
+.heatmap-day-header.is-today .heatmap-day-num {
+  animation: todayGlow 2s ease-in-out infinite;
+}
+@keyframes todayGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(0,82,217,0.25); }
+  50% { box-shadow: 0 0 0 4px rgba(0,82,217,0.06); }
+}
+/* 热力图单元格：数值浮入 */
+.heatmap-cell-value {
+  animation: cellValuePopIn 0.5s cubic-bezier(0.34,1.56,0.64,1) both;
+}
+@keyframes cellValuePopIn {
+  from { opacity: 0; transform: scale(0.3); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* --- 雷达图：数据区浮动脉冲 --- */
+.radar-data-path {
+  animation: radarPathIn 0.8s cubic-bezier(0.4, 0, 0.2, 1) both,
+             radarFloat 4s ease-in-out 1.2s infinite;
+}
+@keyframes radarFloat {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.65; }
+}
+/* 雷达图数据点：微微弹跳 */
+.radar-data-dot {
+  animation: radarDotIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both,
+             radarDotBreathe 2.5s ease-in-out infinite;
+}
+@keyframes radarDotBreathe {
+  0%, 100% { r: 3; }
+  50% { r: 4; }
+}
+
+/* --- 覆盖率图表：线条辉光 --- */
+.coverage-line-animate {
+  filter: drop-shadow(0 0 4px rgba(0,102,204,0.15));
+  animation: coverageLineIn 1.5s cubic-bezier(0.4, 0, 0.2, 1) forwards,
+             lineGlow 3s ease-in-out 1.5s infinite;
+}
+@keyframes lineGlow {
+  0%, 100% { filter: drop-shadow(0 0 3px rgba(0,102,204,0.12)); }
+  50% { filter: drop-shadow(0 0 8px rgba(0,102,204,0.22)); }
+}
+/* 覆盖率面积渐变呼吸 */
+.coverage-area-animate {
+  animation: coverageAreaIn 1.2s cubic-bezier(0.4, 0, 0.2, 1) both,
+             areaBreathe 4s ease-in-out 1.2s infinite;
+}
+@keyframes areaBreathe {
+  0%, 100% { opacity: 0.85; }
+  50% { opacity: 0.65; }
+}
+
+/* --- 周趋势折线：辉光 + 点弹跳 --- */
+.weekly-line-animate {
+  filter: drop-shadow(0 0 2px rgba(5,148,250,0.15));
+  animation: weeklyLineIn 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards,
+             weeklyLineGlow 3.5s ease-in-out 1.2s infinite;
+}
+@keyframes weeklyLineGlow {
+  0%, 100% { filter: drop-shadow(0 0 2px rgba(5,148,250,0.15)); }
+  50% { filter: drop-shadow(0 0 6px rgba(5,148,250,0.28)); }
+}
+.weekly-area-animate {
+  animation: weeklyAreaIn 1s cubic-bezier(0.4, 0, 0.2, 1) both,
+             areaBreathe 4s ease-in-out 1s infinite;
+}
+/* 折线数据点：心跳 */
+.weekly-dot-animate circle {
+  animation: weeklyDotBeat 2s ease-in-out infinite;
+  transform-origin: center;
+}
+@keyframes weeklyDotBeat {
+  0%, 100% { r: 4; }
+  50% { r: 4.8; }
+}
+
+/* --- 工作量趋势SVG：线条绘制 + 点脉冲 --- */
+.workload-line {
+  stroke-dasharray: 500;
+  stroke-dashoffset: 500;
+  animation: workloadLineDraw 1.5s cubic-bezier(0.4, 0, 0.2, 1) forwards,
+             lineGlow 3s ease-in-out 1.5s infinite;
+}
+@keyframes workloadLineDraw {
+  to { stroke-dashoffset: 0; }
+}
+.workload-area {
+  opacity: 0;
+  animation: workloadAreaFade 1.2s cubic-bezier(0.4, 0, 0.2, 1) 0.3s forwards,
+             areaBreathe 4s ease-in-out 1.5s infinite;
+}
+@keyframes workloadAreaFade {
+  to { opacity: 1; }
+}
+.workload-dot {
+  opacity: 0;
+  animation: workloadDotIn 0.4s cubic-bezier(0.34,1.56,0.64,1) forwards,
+             workloadDotPulse 2.2s ease-in-out infinite;
+}
+@keyframes workloadDotIn {
+  to { opacity: 1; }
+}
+@keyframes workloadDotPulse {
+  0%, 100% { r: 3; }
+  50% { r: 4; }
+}
+
+/* --- 统计卡片：图标微动 + 数值呼吸 --- */
+.stat-icon-wrapper {
+  transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
+}
+.animated-stats-card:hover .stat-icon-wrapper {
+  transform: scale(1.1) rotate(-3deg);
+}
+.stat-value {
+  animation: statValueBreath 3s ease-in-out infinite;
+}
+@keyframes statValueBreath {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.015); }
+}
+
+/* --- 快捷操作卡片：悬停浮动 + 图标弹跳 --- */
+.quick-action-card {
+  transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1),
+              box-shadow 0.25s ease;
+}
+.quick-action-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12) !important;
+}
+.quick-action-icon {
+  transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1);
+}
+.quick-action-card:hover .quick-action-icon {
+  transform: scale(1.15) rotate(5deg);
+}
+
+/* --- 待处理事项卡片：悬停脉冲 --- */
+.alert-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.alert-card:hover {
+  transform: translateX(4px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* --- 工作量统计小卡片：数值跳动 --- */
+.workload-stat-card {
+  transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1),
+              box-shadow 0.25s ease;
+}
+.workload-stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+}
+
+/* --- 覆盖率当前时段脉冲(加强) --- */
+.coverage-pulse {
+  animation: coveragePulse 2s ease-in-out infinite;
+}
+.coverage-current-line {
+  animation: currentLineBlink 2.5s ease-in-out infinite;
+}
+@keyframes currentLineBlink {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+/* --- 班次分布条：流动光效 + 悬停展开 --- */
+.shift-dist-segment {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s cubic-bezier(0.34,1.56,0.64,1);
+}
+.shift-dist-segment::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255,255,255,0.10) 40%,
+    rgba(255,255,255,0.25) 50%,
+    rgba(255,255,255,0.10) 60%,
+    transparent 100%
+  );
+  animation: shiftShimmer 6s ease-in-out infinite;
+}
+.shift-dist-segment:hover {
+  transform: scaleY(1.8);
+}
+@keyframes shiftShimmer {
+  0% { transform: translateX(-100%); }
+  40% { transform: translateX(-100%); }
+  60% { transform: translateX(100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* --- 班次分布图例：微闪 --- */
+.shift-dist-dot {
+  animation: dotBreath 2.5s ease-in-out infinite;
+}
+@keyframes dotBreath {
+  0%, 100% { box-shadow: 0 0 2px currentColor; }
+  50% { box-shadow: 0 0 6px currentColor; }
+}
+
+/* --- 热力图所有单元格：持续微呼吸 --- */
+.heatmap-cell {
+  transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1), 
+              box-shadow 0.3s ease;
+}
+.heatmap-cell:not(:empty):hover {
+  transform: scale(1.18);
+  z-index: 2;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+}
+.heatmap-cell-value {
+  animation: cellValuePopIn 0.5s cubic-bezier(0.34,1.56,0.64,1) both,
+             cellValueFloat 3s ease-in-out 0.5s infinite;
+}
+@keyframes cellValueFloat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+/* --- 柱状图标签：微呼吸 --- */
+.dashboard-chart-bar-label {
+  animation: barLabelBreath 3s ease-in-out infinite;
+}
+@keyframes barLabelBreath {
+  0%, 100% { opacity: 0.75; }
+  50% { opacity: 1; }
+}
+
+/* --- 柱状图数值：微跳 --- */
+.dashboard-chart-bar-value {
+  animation: barValueBeat 3.5s ease-in-out infinite;
+}
+@keyframes barValueBeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+/* --- 环形进度条轨道：微脉冲 --- */
+.ring-track-circle {
+  animation: ringTrackPulse 4s ease-in-out infinite;
+}
+@keyframes ringTrackPulse {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 0.65; }
+}
+
+/* --- 环形进度值文字：微呼吸 --- */
+.ring-value-text {
+  animation: ringValueBreath 3s ease-in-out infinite;
+}
+@keyframes ringValueBreath {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+/* --- 雷达图SVG整体：微旋转 --- */
+.dept-radar-svg {
+  animation: radarGentleSwing 12s ease-in-out infinite;
+  transform-origin: center;
+}
+@keyframes radarGentleSwing {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(1.5deg); }
+  75% { transform: rotate(-1.5deg); }
+}
+
+/* --- 待处理事项badge：持续脉冲 --- */
+.activity-badge {
+  animation: badgePulse 2.8s ease-in-out infinite;
+}
+@keyframes badgePulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+
+/* --- 最近动态圆点：持续脉冲 --- */
+.activity-dot {
+  animation: activityDotPulse 2.2s ease-in-out infinite;
+}
+@keyframes activityDotPulse {
+  0%, 100% { box-shadow: 0 2px 4px rgba(0,0,0,0.1); transform: scale(1); }
+  50% { box-shadow: 0 0 8px currentColor, 0 2px 4px rgba(0,0,0,0.1); transform: scale(1.25); }
+}
+
+/* --- 工作量统计卡片背景渐变：呼吸 --- */
+.workload-stat-card {
+  animation: workloadCardBreath 4s ease-in-out infinite;
+}
+.workload-stat-card:nth-child(1) { animation-delay: 0s; }
+.workload-stat-card:nth-child(2) { animation-delay: 0.5s; }
+.workload-stat-card:nth-child(3) { animation-delay: 1s; }
+.workload-stat-card:nth-child(4) { animation-delay: 1.5s; }
+@keyframes workloadCardBreath {
+  0%, 100% { transform: translateY(0); box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+  50% { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+}
+
+/* --- 今日排班列表项：微光扫过 --- */
+.today-schedule-list-item {
+  position: relative;
+  overflow: hidden;
+}
+.today-schedule-list-item::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(0,102,204,0.03) 50%,
+    transparent 100%
+  );
+  animation: listItemSweep 5s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes listItemSweep {
+  0% { transform: translateX(-100%); }
+  60% { transform: translateX(-100%); }
+  70% { transform: translateX(100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* --- 快捷操作图标：持续微弹 --- */
+.quick-action-icon {
+  animation: quickIconWobble 4s ease-in-out infinite;
+}
+@keyframes quickIconWobble {
+  0%, 100% { transform: scale(1); }
+  40% { transform: scale(1.05) rotate(1deg); }
+  70% { transform: scale(1.05) rotate(-1deg); }
+}
+
+/* ===== Responsive / Adaptive Layout ===== */
+
+/* Tablet: <= 1024px */
+@media (max-width: 1024px) {
+  .calendar-grid {
+    gap: 0;
+  }
+  .calendar-cell {
+    min-height: 80px;
+    padding: 2px;
+  }
+  .schedule-item {
+    font-size: 11px;
+    padding: 1px 4px;
+  }
+  .schedule-table-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .schedule-table {
+    min-width: 800px;
+  }
+}
+
+/* ===== Settings Page Layout ===== */
+.settings-page {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 4px;
+}
+
+.settings-section {
+  margin-bottom: 28px;
+  padding: 20px;
+  background: var(--color-bg-2);
+  border-radius: 12px;
+  border: 1px solid var(--color-border-2);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+  transition: box-shadow 0.3s ease;
+}
+
+.settings-section:hover {
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+}
+
+.settings-section-title {
+  display: flex;
+  align-items: center;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-text-1);
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--color-border-2);
+}
+
+.settings-card {
+  height: 100%;
+  border-radius: 10px !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.settings-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.settings-card .arco-card__title {
+  font-size: 14px;
+}
+
+.settings-card .arco-card__subtitle {
+  font-size: 12px;
+  color: var(--color-text-4);
+}
+
+/* Mobile: <= 768px */
+@media (max-width: 768px) {
+  /* Space 组件自动换行 */
+  .arco-space {
+    flex-wrap: wrap !important;
+  }
+
+  /* Sidebar auto-collapse */
+  .responsive-sidebar {
+    position: fixed !important;
+    z-index: 1000;
+    height: 100vh;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+  }
+  .responsive-sidebar.is-open {
+    transform: translateX(0);
+  }
+  .responsive-sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: rgba(0, 0, 0, 0.3);
+  }
+  .responsive-sidebar-overlay.is-open {
+    display: block;
+  }
+
+  /* Content padding */
+  .responsive-content {
+    padding: 8px !important;
+  }
+
+  /* Header */
+  .responsive-header {
+    padding: 0 8px !important;
+  }
+
+  /* Calendar */
+  .calendar-grid {
+    grid-template-columns: repeat(7, 1fr);
+    font-size: 11px;
+  }
+  .calendar-cell {
+    min-height: 60px;
+    padding: 2px;
+  }
+  .calendar-header-cell {
+    padding: 4px;
+    font-size: 12px;
+  }
+
+  /* Schedule table */
+  .schedule-table-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 0 -8px;
+    padding: 0 8px;
+  }
+  .schedule-table {
+    min-width: 600px;
+    font-size: 11px;
+  }
+  .schedule-table-name-col {
+    min-width: 60px !important;
+    max-width: 80px !important;
+    font-size: 11px;
+  }
+  .schedule-table-date-col {
+    min-width: 32px !important;
+  }
+
+  /* Cards */
+  .arco-card {
+    border-radius: 8px;
+  }
+
+  /* Dashboard stats */
+  .dashboard-stats-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 8px !important;
+  }
+
+  /* Buttons toolbar wrap */
+  .arco-space {
+    flex-wrap: wrap;
+  }
+
+  /* Dialog full-width on mobile */
+  .arco-modal {
+    width: 95vw !important;
+    max-width: 95vw !important;
+  }
+
+  /* Form items stack */
+  .arco-form-item {
+    margin-bottom: 12px;
+  }
+
+  /* Table */
+  .arco-table__content {
+    overflow-x: auto;
+  }
+
+  /* Settings page mobile */
+  .settings-section {
+    padding: 12px;
+    margin-bottom: 16px;
+  }
+  .settings-card {
+    margin-bottom: 12px;
+  }
+  .settings-card:hover {
+    transform: none;
+  }
+}
+
+/* Small mobile: <= 480px */
+@media (max-width: 480px) {
+  .calendar-cell {
+    min-height: 48px;
+  }
+  .schedule-tag {
+    font-size: 10px;
+    padding: 0 3px;
+  }
+  .dashboard-stats-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .schedule-table {
+    min-width: 500px;
+  }
+  .arco-tabs__nav-item {
+    padding: 0 8px !important;
+    font-size: 12px;
+  }
+}
+
+/* 入场动画 */
+@keyframes barGrow {
+  from { width: 0; opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* =================================================================
+   === UI System Enhancement — 全局控件展示效果优化 ===
+   ================================================================= */
+
+/* ===== 1. Table — 增强数据表格 ===== */
+
+/* 斑马条纹 */
+.arco-table table tbody tr:nth-child(even) {
+  background: rgba(var(--primary-6-r, 0), var(--primary-6-g, 102), var(--primary-6-b, 204), 0.015);
+}
+
+/* 行悬浮高亮（覆盖全局 hover 规则） */
+.arco-table table tbody tr:hover {
+  background: rgba(var(--primary-6-r, 0), var(--primary-6-g, 102), var(--primary-6-b, 204), 0.05) !important;
+  transition: background 0.18s ease;
+}
+
+/* 表头微渐变 */
+.arco-table table thead th {
+  background: linear-gradient(180deg, var(--color-bg-1), var(--color-bg-2));
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--color-text-1);
+  border-bottom-width: 2px;
+  border-bottom-color: var(--color-border-2);
+}
+
+/* 表格分页区域微间距 */
+.arco-table .arco-table__pagination {
+  padding: 12px 16px;
+  border-top: 1px solid var(--color-border-2);
+  background: var(--color-bg-1);
+}
+
+/* 表格空数据区域 */
+.arco-table__empty,
+.arco-table .arco-empty {
+  padding: 48px 0;
+}
+
+/* ===== 2. Card — 增强卡片容器 ===== */
+
+/* 统一卡片边框圆角 */
+.arco-card {
+  border-radius: 10px;
+  border-color: var(--color-border-2);
+}
+
+/* 卡片标题区微调 */
+.arco-card .arco-card__header {
+  padding: 16px 20px 12px;
+  font-weight: 600;
+  font-size: 15px;
+  border-bottom: 1px solid var(--color-border-2);
+}
+
+/* 卡片内容区 */
+.arco-card .arco-card__body {
+  padding: 20px;
+}
+
+/* 无边框卡片 */
+.arco-card.arco-card-bordered {
+  border: 1px solid var(--color-border-2);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+}
+
+/* 紧凑卡片 */
+.card-compact .arco-card__body {
+  padding: 12px 16px;
+}
+.card-compact .arco-card__header {
+  padding: 10px 16px 8px;
+}
+
+/* 统计卡片 */
+.stat-card {
+  border: 1px solid var(--color-border-2);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.25s var(--bezier-ease);
+}
+.stat-card:hover {
+  border-color: rgb(var(--primary-6));
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* ===== 3. Form Controls — 增强表单控件 ===== */
+
+/* Input 聚焦光晕 */
+.arco-input:focus-within:not(.arco-input-disabled) {
+  box-shadow: 0 0 0 3px rgba(var(--primary-6-r, 0), var(--primary-6-g, 102), var(--primary-6-b, 204), 0.12) !important;
+  border-color: rgb(var(--primary-6)) !important;
+}
+.arco-textarea-wrapper:focus-within:not(.arco-textarea-disabled) {
+  box-shadow: 0 0 0 3px rgba(var(--primary-6-r, 0), var(--primary-6-g, 102), var(--primary-6-b, 204), 0.12) !important;
+  border-color: rgb(var(--primary-6)) !important;
+}
+
+/* Input 基础圆角统一 */
+.arco-input,
+.arco-textarea-wrapper,
+.arco-input-number,
+.arco-select-view,
+.arco-picker {
+  border-radius: 8px;
+}
+
+/* Select 下拉面板 */
+.arco-select__popup .arco-select-option {
+  border-radius: 6px;
+  margin: 2px 4px;
+  padding: 6px 12px;
+  transition: background 0.15s ease, transform 0.12s ease;
+}
+.arco-select__popup .arco-select-option.arco-select-option-selected {
+  font-weight: 600;
+  background: rgba(var(--primary-6-r, 0), var(--primary-6-g, 102), var(--primary-6-b, 204), 0.08);
+  color: rgb(var(--primary-6));
+}
+
+/* DatePicker 面板 */
+.arco-picker-panel .arco-picker-cell-inner {
+  border-radius: 8px;
+  transition: all 0.15s ease;
+}
+.arco-picker-panel .arco-picker-cell:hover .arco-picker-cell-inner {
+  background: var(--color-fill-2);
+}
+
+/* Switch 增强 */
+.arco-switch {
+  transition: all 0.25s var(--bezier-ease);
+}
+
+/* Slider 滑轨增强 */
+.arco-slider__track {
+  transition: width 0.2s ease;
+}
+
+/* Form.Item 间距微调 */
+.arco-form-item {
+  margin-bottom: 18px;
+}
+
+/* Form 标签样式 */
+.arco-form-item-label {
+  font-weight: 500;
+  color: var(--color-text-2);
+}
+
+/* InputNumber 按钮 */
+.arco-input-number .arco-input-number-step-button {
+  border-radius: 4px;
+  transition: all 0.15s ease;
+}
+
+/* ===== 4. Modal/Dialog — 增强模态框 ===== */
+
+/* 模态框遮罩毛玻璃 */
+.arco-modal__mask {
+  backdrop-filter: blur(4px);
+  background: rgba(0, 0, 0, 0.35) !important;
+}
+
+/* 模态框圆角 */
+.arco-modal .arco-modal__content {
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.12), 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+/* 模态框头部 */
+.arco-modal .arco-modal__header {
+  padding: 20px 24px 0;
+  font-weight: 600;
+  font-size: 16px;
+}
+
+/* 模态框内容 */
+.arco-modal .arco-modal__body {
+  padding: 16px 24px;
+}
+
+/* 模态框底部 */
+.arco-modal .arco-modal__footer {
+  padding: 12px 24px 20px;
+  border-top: none;
+}
+
+/* ===== 5. Sidebar Navigation — 增强侧边栏 ===== */
+
+/* 侧边栏激活项左侧指示条 */
+.sidebar-menu .arco-menu-selected::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 20px;
+  border-radius: 0 3px 3px 0;
+  background: rgb(var(--primary-6));
+}
+
+/* 侧边栏子菜单 */
+.sidebar-menu .arco-menu__item {
+  position: relative;
+}
+
+/* 子菜单展开区域 */
+.sidebar-menu .arco-menu-inline__content {
+  padding-left: 16px;
+}
+
+/* 子菜单项 */
+.sidebar-menu .arco-menu .arco-menu .arco-menu__item {
+  padding-left: 48px !important;
+  font-size: 12.5px;
+  height: 32px;
+  line-height: 32px;
+}
+
+/* 侧边栏底部 */
+.sidebar-footer {
+  border-top: 1px solid var(--color-border-2);
+  background: var(--color-bg-1);
+}
+
+/* ===== 6. Tabs — 增强标签页 ===== */
+
+/* Tab 标签样式 */
+.arco-tabs .arco-tabs__nav-item {
+  border-radius: 8px;
+  padding: 6px 14px;
+  font-weight: 500;
+  transition: all 0.2s var(--bezier-ease);
+}
+
+/* 卡片式标签页 */
+.arco-tabs.arco-tabs-card .arco-tabs__nav-item {
+  border-radius: 8px 8px 0 0;
+  margin-right: 2px;
+}
+
+/* 标签页内容区 */
+.arco-tabs-content {
+  padding-top: 16px;
+}
+
+/* ===== 7. Tag/Badge — 增强标签徽章 ===== */
+
+/* 标签微调 */
+.arco-tag {
+  font-size: 12px;
+  padding: 2px 10px;
+  border-radius: 6px;
+  font-weight: 500;
+}
+
+/* 标签大小变体 */
+.arco-tag.arco-tag-small {
+  font-size: 11px;
+  padding: 1px 8px;
+  border-radius: 4px;
+}
+
+/* 标签颜色变体增强 */
+.arco-tag-red {
+  background: #FFF0F0;
+  color: #D32F2F;
+  border-color: #FFCCCC;
+}
+.arco-tag-orangered {
+  background: #FFF4ED;
+  color: #E37318;
+  border-color: #FFD4B8;
+}
+.arco-tag-green {
+  background: #EDF9F2;
+  color: #1B8553;
+  border-color: #C4ECD6;
+}
+.arco-tag-blue {
+  background: #E6F0FF;
+  color: #0066CC;
+  border-color: #B8D6FF;
+}
+.arco-tag-arcoblue {
+  background: #E6F0FF;
+  color: #0066CC;
+  border-color: #B8D6FF;
+}
+
+/* Badge 小幅放大 */
+.arco-badge__dot {
+  box-shadow: 0 0 0 2px var(--color-bg-2);
+}
+
+/* ===== 8. Page Layout — 页面布局增强 ===== */
+
+/* 统一页面标题区 */
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.page-header-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--color-text-1);
+  letter-spacing: -0.01em;
+}
+
+.page-header-desc {
+  font-size: 13px;
+  color: var(--color-text-3);
+  margin-top: 4px;
+}
+
+/* 页面间距体系 */
+.page-section { margin-bottom: 24px; }
+.page-section-sm { margin-bottom: 16px; }
+.page-section-lg { margin-bottom: 32px; }
+
+/* 弹性工具行 */
+.toolbar-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.toolbar-row-space {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ===== 9. Button — 补充按钮变体 ===== */
+
+/* 小尺寸按钮 */
+.arco-btn-size-small {
+  border-radius: 6px;
+  font-size: 12px;
+  padding: 2px 10px;
+}
+
+/* 大尺寸按钮 */
+.arco-btn-size-large {
+  border-radius: 10px;
+  padding: 8px 22px;
+  font-size: 16px;
+}
+
+/* 长按钮 */
+.arco-btn-long {
+  width: 100%;
+}
+
+/* 图标按钮组 */
+.btn-group {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* ===== 10. Select / Picker 下拉增强 ===== */
+
+/* 下拉面板圆角 */
+.arco-select__popup,
+.arco-picker__dropdown,
+.arco-trigger-popup {
+  border-radius: 10px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1), 0 2px 8px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+}
+
+/* 下拉菜单项悬浮 */
+.arco-dropdown-menu .arco-dropdown-menu-item:hover {
+  background: var(--color-fill-2);
+  border-radius: 6px;
+}
+
+/* ===== 11. Tooltip/Popover 增强 ===== */
+
+.arco-tooltip__content-inner,
+.arco-popover__content {
+  border-radius: 8px;
+  font-size: 13px;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.1);
+}
+
+/* ===== 12. Empty State 增强 ===== */
+
+.empty-state-container {
+  padding: 64px 24px;
+  text-align: center;
+  animation: pageFadeIn 0.4s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+.empty-state-icon {
+  margin-bottom: 16px;
+  opacity: 0.7;
+}
+.empty-state-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-text-3);
+  margin-bottom: 8px;
+}
+.empty-state-desc {
+  font-size: 13px;
+  color: var(--color-text-4);
+  max-width: 360px;
+  margin: 0 auto 20px;
+  line-height: 1.6;
+}
+
+/* ===== 13. Notification/Message 增强 ===== */
+
+.arco-message {
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  font-size: 14px;
+}
+
+/* ===== 14. Progress Bar 增强 ===== */
+
+.arco-progress .arco-progress-bar-wrapper {
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* ===== 15. Upload 增强 ===== */
+
+.arco-upload .arco-upload-drag {
+  border-radius: 12px;
+  border-style: dashed;
+  transition: all 0.25s ease;
+}
+.arco-upload .arco-upload-drag:hover {
+  border-color: rgb(var(--primary-6));
+  background: rgba(var(--primary-6-r, 0), var(--primary-6-g, 102), var(--primary-6-b, 204), 0.03);
+}
+
+/* ===== 16. Spin/Loading 增强 ===== */
+
+.arco-spin {
+  transition: opacity 0.25s ease;
+}
+
+/* ===== 17. List 组件增强 ===== */
+
+.arco-list-item {
+  transition: background 0.18s ease;
+}
+.arco-list-item:hover {
+  background: var(--color-fill-2);
+}
+
+/* ===== 18. Avatar 头像增强 ===== */
+
+.arco-avatar {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* ===== 19. Divider 分隔线增强 ===== */
+
+.arco-divider-text {
+  font-weight: 500;
+  font-size: 13px;
+  color: var(--color-text-3);
+}
+
+/* ===== 20. Collapse/Step 增强 ===== */
+
+.arco-collapse-item .arco-collapse-item-header {
+  font-weight: 500;
+  transition: background 0.18s ease;
+  border-radius: 8px;
+}
+.arco-collapse-item .arco-collapse-item-header:hover {
+  background: var(--color-fill-2);
+}
+
+/* ===== 21. 全局过渡动画 ===== */
+
+/* 平滑滚动 */
+html {
+  scroll-behavior: smooth;
+}
+
+/* 选中文本颜色 */
+::selection {
+  background: rgba(var(--primary-6-r, 0), var(--primary-6-g, 102), var(--primary-6-b, 204), 0.2);
+  color: var(--color-text-1);
+}
+
+/* ===== 22. Timeline/Activity Feed 增强 ===== */
+
+.activity-item {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--color-border-2);
+  transition: background 0.15s ease;
+  border-radius: 6px;
+  padding-left: 8px;
+  margin-left: -8px;
+}
+.activity-item:last-child {
+  border-bottom: none;
+}
+.activity-item:hover {
+  background: var(--color-fill-2);
+}
+
+/* ===== 23. 深色模式微调 ===== */
+
+/* 深色模式下文本质感 */
+.arco-theme-dark .arco-card {
+  border-color: var(--color-border-3);
+}
+
+.arco-theme-dark .arco-table table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.04) !important;
+}
+
+.arco-theme-dark .arco-table table tbody tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.015);
+}
+
+.arco-theme-dark .arco-modal__mask {
+  background: rgba(0, 0, 0, 0.55) !important;
+}
+
+/* ===== 24. 响应式增强 ===== */
+
+@media (max-width: 768px) {
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .page-header-title {
+    font-size: 20px;
+  }
+  .toolbar-row-space {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .arco-card .arco-card__body {
+    padding: 14px;
+  }
+  .arco-modal .arco-modal__body {
+    padding: 12px 16px;
+  }
+}

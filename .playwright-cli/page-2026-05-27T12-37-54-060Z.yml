@@ -1,0 +1,89 @@
+- generic [ref=e3]:
+  - complementary [ref=e4]:
+    - generic [ref=e5]:
+      - generic [ref=e6]:
+        - img [ref=e7]
+        - text: AI智能排班系统
+      - menu [ref=e10]:
+        - generic [ref=e11]:
+          - menuitem "仪表盘" [ref=e12] [cursor=pointer]
+          - menuitem "我的工作台" [ref=e13] [cursor=pointer]
+          - menuitem "排班管理" [ref=e14] [cursor=pointer]
+          - menuitem "员工管理" [ref=e15] [cursor=pointer]
+          - menuitem "部门管理" [ref=e16] [cursor=pointer]
+          - menuitem "班次管理" [ref=e17] [cursor=pointer]
+          - menuitem "AI助手" [ref=e18] [cursor=pointer]
+          - menuitem "请假管理" [ref=e19] [cursor=pointer]
+          - menuitem "假期余额" [ref=e20] [cursor=pointer]
+          - menuitem "换班管理" [ref=e21] [cursor=pointer]
+          - menuitem "排班模板" [ref=e22] [cursor=pointer]
+          - menuitem "报表中心" [ref=e23] [cursor=pointer]
+          - menuitem "工作量数据" [ref=e24] [cursor=pointer]
+          - menuitem "操作日志" [ref=e25] [cursor=pointer]
+          - menuitem "消息通知" [ref=e26] [cursor=pointer]
+          - menuitem "系统设置" [ref=e27] [cursor=pointer]
+          - menuitem "API接口指引" [ref=e28] [cursor=pointer]
+  - generic [ref=e29]:
+    - generic [ref=e30]:
+      - button [ref=e31] [cursor=pointer]:
+        - img [ref=e32]
+      - generic [ref=e34]:
+        - button [ref=e36] [cursor=pointer]:
+          - img [ref=e37]
+        - generic [ref=e39]:
+          - generic [ref=e41]: 系
+          - generic [ref=e42]:
+            - generic [ref=e43]: 系统管理员
+            - generic [ref=e44]: 管理员
+    - main [ref=e45]:
+      - generic [ref=e48]:
+        - generic [ref=e50]: 假期余额管理
+        - generic [ref=e51]:
+          - generic [ref=e52]:
+            - combobox [ref=e54] [cursor=pointer]:
+              - generic "2026年" [ref=e55]:
+                - generic [ref=e56]:
+                  - textbox
+                  - generic [ref=e57]: 2026年
+                - img [ref=e60]
+            - combobox [ref=e63] [cursor=pointer]:
+              - generic "全部部门" [ref=e64]:
+                - generic [ref=e65]:
+                  - textbox
+                  - generic [ref=e66]: 全部部门
+                - img [ref=e69]
+          - table [ref=e77]:
+            - rowgroup [ref=e87]:
+              - row "员工 部门 假期类型 总额度(天) 已使用(天) 剩余(天) 备注 操作" [ref=e88]:
+                - columnheader "员工" [ref=e89]:
+                  - generic [ref=e90]: 员工
+                - columnheader "部门" [ref=e91]:
+                  - generic [ref=e92]: 部门
+                - columnheader "假期类型" [ref=e93]:
+                  - generic [ref=e94]: 假期类型
+                - columnheader "总额度(天)" [ref=e95]:
+                  - generic [ref=e96]: 总额度(天)
+                - columnheader "已使用(天)" [ref=e97]:
+                  - generic [ref=e98]: 已使用(天)
+                - columnheader "剩余(天)" [ref=e99]:
+                  - generic [ref=e100]: 剩余(天)
+                - columnheader "备注" [ref=e101]:
+                  - generic [ref=e102]: 备注
+                - columnheader "操作" [ref=e103]:
+                  - generic [ref=e104]: 操作
+            - rowgroup [ref=e105]:
+              - row "暂无假期余额数据" [ref=e106]:
+                - cell "暂无假期余额数据" [ref=e107]:
+                  - generic [ref=e108]: 暂无假期余额数据
+          - generic [ref=e112] [cursor=pointer]:
+            - button "设置余额" [ref=e114]
+            - button "批量初始化" [ref=e116]
+            - button "导出Excel" [ref=e118]:
+              - img [ref=e119]
+              - text: 导出Excel
+            - button "下载模板" [ref=e122]:
+              - img [ref=e123]
+              - text: 下载模板
+            - button "导入Excel" [ref=e126]:
+              - img [ref=e127]
+              - text: 导入Excel
